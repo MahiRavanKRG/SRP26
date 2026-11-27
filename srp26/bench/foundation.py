@@ -755,15 +755,8 @@ def main() -> None:
         jobs = [json.loads(l) for l in Path(a.jobs).read_text().splitlines() if l.strip()]
         mine = jobs[a.shard::a.n_shards]
         print(f"shard {a.shard}/{a.n_shards}: {len(mine)} of {len(jobs)} jobs")
-        failures = 0
-        for j in mine:
-            try:
-                run_job(a.set, j)
-            except Exception as exc:
-                failures += 1
-                print(f"[FAIL] {j}: {type(exc).__name__}: {exc}")
-        print(f"shard {a.shard} finished, failures={failures}")
-        raise SystemExit(1 if failures else 0)
+        from srp26.bench.jobloop import run_shard
+        run_shard(a.set, mine, run_job, a.shard)
     if not (a.dataset and a.horizon and a.model):
         p.error("--dataset, --horizon and --model are required without --jobs")
     run_one(a.set, a.dataset, a.horizon, a.model, a.fourier, a.seed, a.max_windows, a.series_batch,

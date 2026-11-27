@@ -544,18 +544,9 @@ def main() -> None:
         jobs = [json.loads(l) for l in Path(a.jobs).read_text().splitlines() if l.strip()]
         mine = jobs[a.shard::a.n_shards]
         print(f"shard {a.shard}/{a.n_shards}: {len(mine)} of {len(jobs)} jobs")
-        failures = 0
-        for j in mine:
-            try:
-                run_job(a.set, j)
-            except Exception as exc:
-                failures += 1
-                print(f"[FAIL] {j}: {type(exc).__name__}: {exc}")
-            finally:
-                if torch.cuda.is_available():
-                    torch.cuda.empty_cache()
-        print(f"shard {a.shard} finished, failures={failures}")
-        raise SystemExit(1 if failures else 0)
+        from srp26.bench.jobloop import run_shard
+        run_shard(a.set, mine, run_job, a.shard,
+                  after_job=lambda: torch.cuda.empty_cache() if torch.cuda.is_available() else None)
     if not (a.dataset and a.horizon and a.variant):
         p.error("--dataset, --horizon and --variant are required without --jobs")
     run_one(a.set, a.dataset, a.horizon, a.variant, a.seed, a.eval_stride, a.max_windows, a.series_per_epoch,

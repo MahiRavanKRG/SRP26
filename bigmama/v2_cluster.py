@@ -119,8 +119,12 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 echo "host=$(hostname) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader -i $CUDA_VISIBLE_DEVICES) commit=$SRP26_GIT_COMMIT pack={pack}"
 # pack > 1: run `pack` independent shards side by side on the one GPU of this task (jobs never overlap).
+# exit code 3 = sticky CUDA error (srp26/bench/jobloop.py): restart the shard in a fresh process.
 for j in $(seq 0 $(({pack} - 1))); do
-  {python} -m {module} --set bigmama --jobs {jobs} --shard $(($SLURM_ARRAY_TASK_ID * {pack} + j)) --n-shards {total} {extra} 2>&1 | sed -u "s/^/[p$j] /" &
+  ( for attempt in 1 2 3 4 5 6 7 8; do
+      {python} -m {module} --set bigmama --jobs {jobs} --shard $(($SLURM_ARRAY_TASK_ID * {pack} + j)) --n-shards {total} {extra}
+      rc=$?; [ $rc -eq 3 ] || break; echo "restart after CUDA-fatal (attempt $attempt)"
+    done ) 2>&1 | sed -u "s/^/[p$j] /" &
 done
 wait
 """

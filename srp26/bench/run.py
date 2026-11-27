@@ -155,15 +155,8 @@ def main() -> None:
         jobs = [json.loads(l) for l in Path(a.jobs).read_text().splitlines() if l.strip()]
         mine = jobs[a.shard::a.n_shards]
         print(f"shard {a.shard}/{a.n_shards}: {len(mine)} of {len(jobs)} jobs")
-        failures = 0
-        for j in mine:
-            try:
-                run_job(a.set, j)
-            except Exception as exc:  # record and continue; completeness check reports the gap
-                failures += 1
-                print(f"[FAIL] {j}: {type(exc).__name__}: {exc}")
-        print(f"shard {a.shard} finished, failures={failures}")
-        raise SystemExit(1 if failures else 0)
+        from srp26.bench.jobloop import run_shard
+        run_shard(a.set, mine, run_job, a.shard)
     run_one(a.set, a.phase, a.dataset, a.horizon, a.model, a.seed, a.lr)
 
 
