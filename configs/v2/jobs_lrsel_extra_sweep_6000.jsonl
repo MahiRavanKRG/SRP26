@@ -1,0 +1,7 @@
+{"phase": "lrsel", "dataset": "ETTm1", "horizon": 720, "model": "tqnet", "seed": 2024, "lr": 0.005}
+{"phase": "lrsel", "dataset": "ETTm2", "horizon": 96, "model": "freq_mlp", "seed": 2024, "lr": 0.005}
+{"phase": "lrsel", "dataset": "ETTm2", "horizon": 336, "model": "ftq_net", "seed": 2024, "lr": 0.005}
+{"phase": "lrsel", "dataset": "ETTm2", "horizon": 720, "model": "wavelet_dlinear", "seed": 2024, "lr": 0.005}
+{"phase": "lrsel", "dataset": "weather", "horizon": 192, "model": "fourier_patch_attn", "seed": 2024, "lr": 0.005}
+{"phase": "lrsel", "dataset": "weather", "horizon": 336, "model": "freq_dlinear", "seed": 2024, "lr": 0.005}
+{"phase": "lrsel", "dataset": "weather", "horizon": 720, "model": "fourier_patch_attn", "seed": 2024, "lr": 0.0005}
