@@ -10,6 +10,7 @@ Inputs (all produced by srp26.bench, harness v2):
     results/v2/bigmama/foundation_vs_trained_bigmama.csv  zero-shot models, stride-H windows
     results/v2/bigmama/dsof_runs_agg.csv               DSOF-SD runs (aggregated from dsof/*/*.json)
     results/v2/compare_local_vs_bigmama.csv            cross-machine check
+    results/v2/bigmama/dm_tests.csv                    Diebold--Mariano tests (python -m srp26.bench.dm)
 """
 
 import argparse
@@ -18,6 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
+
+from srp26.bench.dm import holm
 
 DS_ORDER = ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "electricity", "solar", "traffic", "weather"]
 DS_NAME = {"ETTh1": "ETTh1", "ETTh2": "ETTh2", "ETTm1": "ETTm1", "ETTm2": "ETTm2",
@@ -166,20 +169,80 @@ def main():
         ("PatchTST vs.\\ best CycleNet variant", "patchtst", "cyclenet_pro_mlp_ci", None),
         ("", "patchtst", "cyclenet_fixed", None),
     ]
-    lines = [r"\begin{tabular}{lllcccc}", r"\toprule",
-             r"Question & A & B & cells & median $\Delta$ (\%) & A better & Wilcoxon $p$ \\", r"\midrule"]
+    # Diebold--Mariano tests per cell (srp26/bench/dm.py) on the stored per-window losses
+    dm = pd.read_csv(v2 / "bigmama/dm_tests.csv")
+    dmc = dm[dm.kind == "comparison"]
+
+    def dm_counts(sub):
+        """Cells where A (resp. B) is significantly better, Holm-adjusted over the cells in ``sub``."""
+        if not len(sub):
+            return 0, 0, 0
+        adj = holm(sub.p_value)
+        sig = adj < 0.05
+        return int((sig & (sub.dm_stat < 0)).sum()), int((sig & (sub.dm_stat > 0)).sum()), len(sub)
+
+    lines = [r"\begin{tabular}{lllccccc}", r"\toprule",
+             r"Question & A & B & cells & median $\Delta$ (\%) & A better & Wilcoxon $p$ & DM sig.\ A/B \\",
+             r"\midrule"]
     for q, A, B, mask in comps:
         dlt = P[A] / P[B] - 1
         if mask is not None:
             dlt = dlt[mask]
         w = stats.wilcoxon(dlt)
+        nA, nB, nD = dm_counts(dmc[(dmc.A == A) & (dmc.B == B)])
+        assert nD == len(dlt), (A, B, nD, len(dlt))
         lines.append(f"{q} & {MODEL_NAME[A]} & {MODEL_NAME[B]} & {len(dlt)} & {dlt.median() * 100:+.2f} & "
-                     f"{(dlt < 0).sum()}/{len(dlt)} & {w.pvalue:.1g}" + r" \\")
+                     f"{(dlt < 0).sum()}/{len(dlt)} & {w.pvalue:.1g} & {nA}/{nB}" + r" \\")
         key = "cmp" + MODEL_NAME[A].replace("-", "").replace(".", "") + "vs" + MODEL_NAME[B].replace("-", "")
         macros[key] = f"{dlt.median() * 100:+.2f}"
         macros[key + "wins"] = f"{(dlt < 0).sum()}/{len(dlt)}"
+        macros[key + "dmA"] = str(nA)
+        macros[key + "dmB"] = str(nB)
     lines += [r"\bottomrule", r"\end{tabular}"]
     write(out / "tab_paired.tex", "\n".join(lines))
+
+    # where the cycle term is significant (L3)
+    cyc = dmc[(dmc.A == "cyclenet_pro_linear_ci") & (dmc.B == "linear")].copy()
+    cyc["adj"] = holm(cyc.p_value)
+    for name, sign in (("Better", -1), ("Worse", 1)):
+        sel = cyc[(cyc.adj < 0.05) & (np.sign(cyc.dm_stat) == sign)]
+        if sign < 0:
+            txt = ", ".join(DS_NAME[d] for d in DS_ORDER if d in set(sel.dataset))
+        else:
+            txt = ", ".join(f"{DS_NAME[d]} $H{{=}}{h}$" for d, h in
+                            sorted(zip(sel.dataset, sel.pred_len), key=lambda x: (DS_ORDER.index(x[0]), x[1])))
+        macros[f"dmCyc{name}Cells"] = txt
+
+    # size of the DM test under the null (srp26.bench.dm --simulate)
+    sim = pd.read_csv(v2 / "dm_size_simulation.csv")
+    for k, g in sim.groupby("kernel"):
+        name = "Rect" if k == "rect" else "Bartlett"
+        macros[f"dmSize{name}Min"] = f"{g.reject_rate.min() * 100:.0f}"
+        macros[f"dmSize{name}Max"] = f"{g.reject_rate.max() * 100:.0f}"
+    macros["dmSizeRectPersist"] = f"{sim[(sim.kernel == 'rect') & (sim.rho > 0)].reject_rate.max() * 100:.0f}"
+
+    # weekly (dataset) period vs automatic period on Electricity (L3)
+    nA, nB, nD = dm_counts(dmc[(dmc.A == "cyclenet_fixed") & (dmc.B == "cyclenet_pro_linear_ci")
+                               & (dmc.dataset == "electricity")])
+    macros["dmElecFixedBetter"], macros["dmElecCells"] = str(nA), str(nD)
+
+    # claimed winner per cell: best trained model vs every other trained model, Holm within the cell
+    dmb = dm[dm.kind == "vs_best"].copy()
+    win_cells, tie_sizes = [], []
+    for (d, h), g in sorted(dmb.groupby(["dataset", "pred_len"]), key=lambda kv: (DS_ORDER.index(kv[0][0]), kv[0][1])):
+        g = g[g.mean_diff != 0]  # drop configurations that resolve to the same model as the best
+        adj = holm(g.p_value)
+        runner = g.mse_B.idxmin()
+        if adj[runner] < 0.05 and g.loc[runner, "dm_stat"] < 0:
+            win_cells.append(f"{DS_NAME[d]} $H{{=}}{h}$ ({MODEL_NAME[g.A.iloc[0]]})")
+        tie_sizes.append(1 + int((adj >= 0.05).sum()))
+    tie_sizes = np.array(tie_sizes)
+    macros["dmWinnerSig"] = str(len(win_cells))
+    macros["dmWinnerCells"] = ", ".join(win_cells)
+    macros["dmTieMed"] = f"{np.median(tie_sizes):g}"
+    macros["dmTieMax"] = str(int(tie_sizes.max()))
+    macros["dmTieOne"] = str(int((tie_sizes == 1).sum()))
+    macros["nDMTests"] = str(len(dm))
 
     fam = ["linear", "dlinear", "tf_rfft", "tf_dct", "tf_dwt_haar", "tf_dwt_db4"]
     spread = (P[fam].max(axis=1) / P[fam].min(axis=1) - 1) * 100
