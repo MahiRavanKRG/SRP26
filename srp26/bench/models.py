@@ -26,6 +26,7 @@ from models.cyclenet.cyclenet_pro_Full import (
 )
 from srp26.bench.data import Bundle
 from srp26.bench.metrics import seasonal_naive
+from srp26.bench.models_extra import EXTRA_TRAINED, build_extra_model
 from srp26.transform_ablation import TransformForecaster
 from srp26.transforms import ALL_TRANSFORMS
 
@@ -189,7 +190,10 @@ TIER1_TRAINED = ["linear", "dlinear", "cyclenet_fixed"] + \
     [f"cyclenet_pro_{b}" for b in CYCLENET_BACKBONES] + [f"cyclenet_pro_{b}_ci" for b in CYCLENET_BACKBONES]
 UNTRAINED = ["repeat_last", "seasonal_naive"]
 TRANSFORM_MODELS = [f"tf_{t}" for t in ALL_TRANSFORMS if t not in ("identity", "dlinear")]
-ALL_MODELS = UNTRAINED + TIER1_TRAINED + ["patchtst"] + TRANSFORM_MODELS
+# Seven earlier SRP26 models added 2026-11-27 (srp26/bench/models_extra.py). Kept out of TIER1_TRAINED /
+# TRANSFORM_MODELS so the original 512-cell grid, its job lists and its LR selection stay unchanged.
+EXTRA_MODELS = list(EXTRA_TRAINED)
+ALL_MODELS = UNTRAINED + TIER1_TRAINED + ["patchtst"] + TRANSFORM_MODELS + EXTRA_MODELS
 
 
 def model_defaults(name: str, dataset: str) -> Dict[str, object]:
@@ -236,6 +240,10 @@ def build_model(name: str, bundle: Bundle, seq_len: int, pred_len: int) -> Tuple
         info.update(patchtst_config=cfg, model_notes="PatchTST/42 re-implementation without residual attention")
         m = PatchTST(seq_len, pred_len, c, **cfg)
         m.trainable = True
+        return m, info
+    if name in EXTRA_TRAINED:
+        m, extra = build_extra_model(name, seq_len, pred_len, c, spec.cycle_len)
+        info.update(extra)
         return m, info
     raise ValueError(f"Unknown model '{name}'. Known: {ALL_MODELS}")
 

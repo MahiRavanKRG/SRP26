@@ -1,6 +1,9 @@
 """Pre-registered v2 grid (protocol §4): job lists, LR selection, completeness check.
 
     uv run python -m srp26.bench.grid jobs                 # write configs/v2/jobs_*.jsonl
+    uv run python -m srp26.bench.grid extra-jobs           # jobs_{lrsel,final}_extra[_2070|_6000].jsonl
+    uv run python -m srp26.bench.grid edge-jobs --set bigmama --extra
+    uv run python -m srp26.bench.grid select-lr --set bigmama --extra   # merges, original cells unchanged
     uv run python -m srp26.bench.grid select-lr --set bigmama
     uv run python -m srp26.bench.grid check --set bigmama --phase final
     uv run python -m srp26.bench.grid stage2-jobs          # configs/v2/jobs_stage2_{foundation,teacher,dsof}.jsonl
@@ -17,7 +20,7 @@ from pathlib import Path
 from typing import Dict, List
 
 from srp26.bench.env import REPO_ROOT
-from srp26.bench.models import TIER1_TRAINED, TRANSFORM_MODELS, UNTRAINED
+from srp26.bench.models import EXTRA_MODELS, TIER1_TRAINED, TRANSFORM_MODELS, UNTRAINED
 from srp26.bench.run import LR_GRID, SELECTED_LR_FILE, result_path
 
 DATASETS = ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "weather", "electricity", "traffic", "solar"]
@@ -29,9 +32,10 @@ CONFIG_DIR = REPO_ROOT / "configs" / "v2"
 BIG = {"electricity", "traffic", "solar"}
 
 
-def lrsel_jobs() -> List[Dict]:
+def lrsel_jobs(models: List[str] = None) -> List[Dict]:
+    models = TUNED if models is None else models
     return [{"phase": "lrsel", "dataset": d, "horizon": h, "model": m, "seed": LRSEL_SEED, "lr": lr}
-            for d in DATASETS for h in HORIZONS for m in TUNED for lr in LR_GRID]
+            for d in DATASETS for h in HORIZONS for m in models for lr in LR_GRID]
 
 
 def final_jobs(include_patchtst_big: bool = True) -> List[Dict]:
@@ -92,14 +96,18 @@ def _needed_extension(vals: Dict[float, float]):
     return []
 
 
-def select_lr(set_label: str, allow_partial: bool = False) -> None:
+def select_lr(set_label: str, allow_partial: bool = False, extra: bool = False) -> None:
     """Lowest validation MSE (ties -> smaller LR). Cells whose best LR lies on an
-    unexplored grid edge are left out until the edge extension has been run."""
+    unexplored grid edge are left out until the edge extension has been run.
+
+    ``extra=True`` selects only the EXTRA_MODELS cells and merges them into the existing
+    selected_lr.json; entries of the original models are never changed."""
     root = REPO_ROOT / "results" / "v2" / set_label
+    models = EXTRA_MODELS if extra else TUNED
     table, missing, edge = {}, [], []
     for d in DATASETS:
         for h in HORIZONS:
-            for m in TUNED:
+            for m in models:
                 vals, miss = _cell_values(root, d, h, m)
                 if miss:
                     missing += miss
@@ -114,26 +122,63 @@ def select_lr(set_label: str, allow_partial: bool = False) -> None:
         print(f"PARTIAL selection: {len(missing)} base-grid results missing; {len(edge)} cells on an unexplored edge "
               f"(run `grid edge-jobs`). Omitted cells' final runs fail fast and are resubmitted later.")
     SELECTED_LR_FILE.parent.mkdir(parents=True, exist_ok=True)
-    SELECTED_LR_FILE.write_text(json.dumps(table, indent=1, sort_keys=True))
+    if extra:
+        old = json.loads(SELECTED_LR_FILE.read_text()) if SELECTED_LR_FILE.exists() else {}
+        extra_keys = {k for k in old if k.split("|")[2] in EXTRA_MODELS}
+        merged = {k: v for k, v in old.items() if k not in extra_keys}  # original cells untouched
+        n_orig = len(merged)
+        merged.update(table)
+        assert all(merged[k] == old[k] for k in old if k not in extra_keys)
+        print(f"extra merge: kept {n_orig} original cells, wrote {len(table)} extra cells")
+        SELECTED_LR_FILE.write_text(json.dumps(merged, indent=1, sort_keys=True))
+    else:
+        old = json.loads(SELECTED_LR_FILE.read_text()) if SELECTED_LR_FILE.exists() else {}
+        table.update({k: v for k, v in old.items() if k.split("|")[2] in EXTRA_MODELS})  # keep extra cells
+        SELECTED_LR_FILE.write_text(json.dumps(table, indent=1, sort_keys=True))
     counts = defaultdict(int)
     for v in table.values():
         counts[v] += 1
     print(f"selected LR for {len(table)} cells -> {SELECTED_LR_FILE}; distribution {dict(sorted(counts.items()))}")
 
 
-def edge_jobs(set_label: str) -> None:
+def edge_jobs(set_label: str, extra: bool = False, out_name: str = None) -> None:
     root = REPO_ROOT / "results" / "v2" / set_label
     jobs = []
     for d in DATASETS:
         for h in HORIZONS:
-            for m in TUNED:
+            for m in (EXTRA_MODELS if extra else TUNED):
                 vals, miss = _cell_values(root, d, h, m)
                 if not miss:
                     jobs += [{"phase": "lrsel", "dataset": d, "horizon": h, "model": m, "seed": LRSEL_SEED, "lr": lr}
                              for lr in _needed_extension(vals)]
-    out = CONFIG_DIR / "jobs_lrsel_edge.jsonl"
+    out = CONFIG_DIR / (out_name or ("jobs_lrsel_edge_extra.jsonl" if extra else "jobs_lrsel_edge.jsonl"))
     out.write_text(NL.join(json.dumps(j) for j in _sort_heavy_last(jobs)) + NL)
     print(f"{len(jobs)} edge-extension jobs -> {out.relative_to(REPO_ROOT)}")
+
+
+# --------------------------------------------------------------------------
+# Extra models (EXTRA_MODELS, added 2026-11-27): separate job lists, same protocol
+# --------------------------------------------------------------------------
+
+
+def extra_final_jobs() -> List[Dict]:
+    return [{"phase": "final", "dataset": d, "horizon": h, "model": m, "seed": s}
+            for d in DATASETS for h in HORIZONS for m in EXTRA_MODELS for s in SEEDS]
+
+
+def _split_gpu(jobs: List[Dict]):
+    """Small datasets (ETT, Weather) -> RTX 2070 lists, Electricity/Traffic/Solar -> RTX PRO 6000."""
+    return [j for j in jobs if j["dataset"] not in BIG], [j for j in jobs if j["dataset"] in BIG]
+
+
+def write_extra_jobs() -> None:
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    for stem, jobs in (("jobs_lrsel_extra", lrsel_jobs(EXTRA_MODELS)), ("jobs_final_extra", extra_final_jobs())):
+        small, big = _split_gpu(_sort_heavy_last(jobs))
+        for name, js in ((f"{stem}.jsonl", _sort_heavy_last(jobs)), (f"{stem}_2070.jsonl", small),
+                         (f"{stem}_6000.jsonl", big)):
+            (CONFIG_DIR / name).write_text(NL.join(json.dumps(j) for j in js) + NL)
+            print(f"{name}: {len(js)} jobs")
 
 
 def check(set_label: str, phase: str, jobs_file: str) -> None:
@@ -212,14 +257,18 @@ def main() -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("jobs")
+    sub.add_parser("extra-jobs", help="job lists for EXTRA_MODELS (lrsel + final, split by GPU)")
     sub.add_parser("stage2-jobs")
     s2 = sub.add_parser("stage2-check")
     s2.add_argument("--set", required=True)
     s = sub.add_parser("select-lr")
     s.add_argument("--set", required=True)
     s.add_argument("--allow-partial", action="store_true")
+    s.add_argument("--extra", action="store_true", help="select only EXTRA_MODELS cells and merge them in")
     e = sub.add_parser("edge-jobs")
     e.add_argument("--set", required=True)
+    e.add_argument("--extra", action="store_true")
+    e.add_argument("--out", help="output file name in configs/v2 (default jobs_lrsel_edge[_extra].jsonl)")
     c = sub.add_parser("check")
     c.add_argument("--set", required=True)
     c.add_argument("--phase", default="final")
@@ -227,14 +276,16 @@ def main() -> None:
     a = p.parse_args()
     if a.cmd == "jobs":
         write_jobs()
+    elif a.cmd == "extra-jobs":
+        write_extra_jobs()
     elif a.cmd == "edge-jobs":
-        edge_jobs(a.set)
+        edge_jobs(a.set, a.extra, a.out)
     elif a.cmd == "stage2-jobs":
         write_stage2_jobs()
     elif a.cmd == "stage2-check":
         stage2_check(a.set)
     elif a.cmd == "select-lr":
-        select_lr(a.set, a.allow_partial)
+        select_lr(a.set, a.allow_partial, a.extra)
     else:
         check(a.set, a.phase, a.jobs)
 

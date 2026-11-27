@@ -106,7 +106,7 @@ SLURM = """#!/usr/bin/env bash
 #SBATCH --partition=STUD
 #SBATCH --gres=gpu:{gpu}:1
 #SBATCH --mem={mem}
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task={cpus}
 #SBATCH --time={time}
 #SBATCH --array=0-{last}%{concurrent}
 
@@ -116,15 +116,22 @@ export SRP26_GIT_DIRTY=0
 export SRP26_HOST_LABEL=bigmama
 export SRP26_DATA_DIR=$HOME/{root}/data_sets
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
-echo "host=$(hostname) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader -i $CUDA_VISIBLE_DEVICES) commit=$SRP26_GIT_COMMIT"
-{python} -m {module} --set bigmama --jobs {jobs} --shard $SLURM_ARRAY_TASK_ID --n-shards {shards}
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "host=$(hostname) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader -i $CUDA_VISIBLE_DEVICES) commit=$SRP26_GIT_COMMIT pack={pack}"
+# pack > 1: run `pack` independent shards side by side on the one GPU of this task (jobs never overlap).
+for j in $(seq 0 $(({pack} - 1))); do
+  {python} -m {module} --set bigmama --jobs {jobs} --shard $(($SLURM_ARRAY_TASK_ID * {pack} + j)) --n-shards {total} {extra} 2>&1 | sed -u "s/^/[p$j] /" &
+done
+wait
 """
 
 
 def cmd_submit(ssh: paramiko.SSHClient, jobs: str, name: str, shards: int, concurrent: int,
-               time: str, mem: str, python: str = ".venv/bin/python", module: str = "srp26.bench.run", gpu: str = "6000") -> None:
-    script = SLURM.format(name=name, mem=mem, time=time, last=shards - 1, concurrent=concurrent,
-                          root=REMOTE_DIR, jobs=jobs, shards=shards, python=python, module=module, gpu=gpu)
+               time: str, mem: str, python: str = ".venv/bin/python", module: str = "srp26.bench.run", gpu: str = "6000",
+               pack: int = 1, extra: str = "") -> None:
+    script = SLURM.format(name=name, mem=mem, time=time, last=shards - 1, concurrent=concurrent, cpus=4 * pack,
+                          root=REMOTE_DIR, jobs=jobs, total=shards * pack, pack=pack, python=python, module=module,
+                          gpu=gpu, extra=extra)
     sftp = ssh.open_sftp()
     path = f"{sh(ssh, 'echo $HOME').strip()}/{REMOTE_DIR}/slurm_v2_{name}.sh"
     with sftp.open(path, "w") as f:
@@ -177,6 +184,8 @@ def main() -> None:
     s.add_argument("--python", default=".venv/bin/python", help="e.g. envs/ttm/.venv/bin/python for TTM jobs")
     s.add_argument("--module", default="srp26.bench.run", help="e.g. srp26.bench.foundation for TTM jobs")
     s.add_argument("--gpu", default="6000", choices=["6000", "2070"], help="GPU type to pin the array to")
+    s.add_argument("--pack", type=int, default=1, help="processes per GPU (each runs its own shard; total shards = shards*pack)")
+    s.add_argument("--extra", default="", help="extra arguments appended to the module command line")
     sub.add_parser("status")
     sub.add_parser("fetch")
     e = sub.add_parser("exec")
@@ -192,7 +201,8 @@ def main() -> None:
         elif a.cmd == "setup-ttm":
             cmd_setup_ttm(ssh)
         elif a.cmd == "submit":
-            cmd_submit(ssh, a.jobs, a.phase_name, a.shards, a.concurrent, a.time, a.mem, a.python, a.module, a.gpu)
+            cmd_submit(ssh, a.jobs, a.phase_name, a.shards, a.concurrent, a.time, a.mem, a.python, a.module, a.gpu,
+                       a.pack, a.extra)
         elif a.cmd == "status":
             sh(ssh, "squeue -u $USER -o '%.12i %.20j %.8T %.10M %.6D %R'", check=False)
         elif a.cmd == "fetch":
