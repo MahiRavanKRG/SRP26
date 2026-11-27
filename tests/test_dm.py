@@ -70,3 +70,31 @@ def test_holm():
     p = pd.Series({"a": 0.01, "b": 0.04, "c": 0.03})
     adj = holm(p)
     assert np.isclose(adj["a"], 0.03) and np.isclose(adj["c"], 0.06) and np.isclose(adj["b"], 0.06)
+
+
+def test_run_foundation_pairs(tmp_path):
+    """Synthetic set: trained linear + best, a zero-shot model, its decoupled flavour and a fine-tuned variant."""
+    from srp26.bench.dm import run_foundation
+    rng = np.random.default_rng(7)
+    H, n = 24, 500
+
+    def put(sub, model, scale, seeds=(2024,), length=n):
+        d = tmp_path / sub / "ETTh1" / f"H{H}" / model
+        d.mkdir(parents=True, exist_ok=True)
+        for s in seeds:
+            np.save(d / f"s{s}.wmse.npy", _window_losses(rng.normal(scale=scale, size=length + H - 1), H).astype(np.float32))
+
+    put("final", "linear", 1.0, (2024, 2025, 2026))
+    put("final", "tf_rfft", 0.9, (2024, 2025, 2026))
+    put("foundation_s1", "chronos_t5", 1.2)
+    put("foundation_s1", "chronos_t5_fourier", 1.3)
+    put("finetune", "chronos_t5_lora", 1.1, (2024, 2025, 2026))
+    put("finetune", "ttm_ft", 1.0, (2024,), length=30)  # stride-H result: must be skipped
+    df = run_foundation(tmp_path)
+    kinds = set(zip(df.A, df.B, df.kind))
+    assert ("fm:chronos_t5", "linear", "fm_vs_linear") in kinds
+    assert ("fm:chronos_t5", "tf_rfft", "fm_vs_best") in kinds
+    assert ("fm:chronos_t5_fourier", "fm:chronos_t5", "decouple_vs_raw") in kinds
+    assert ("ft:chronos_t5_lora", "fm:chronos_t5", "finetune_vs_zeroshot") in kinds
+    assert not any("ttm_ft" in a for a in df.A)
+    assert (df[df.A == "fm:chronos_t5"].dm_stat > 0).all()  # worse than linear and the best model

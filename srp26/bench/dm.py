@@ -141,6 +141,71 @@ def run(final_dir: Path) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# fine-tuned variant -> its zero-shot base (foundation_s1 result name)
+FT_BASE = {"chronos_t5_lora": "chronos_t5", "chronos_t5_lora_fourier": "chronos_t5_fourier",
+           "chronos_bolt_lora": "chronos_bolt", "chronos_bolt_lora_fourier": "chronos_bolt_fourier",
+           "ttm_ft": "ttm", "ttm_r2_ft": "ttm_r2"}
+DECOUPLE_SUFFIXES = ("_fourier", "_trendfourier")
+
+
+def run_foundation(set_root: Path) -> pd.DataFrame:
+    """DM tests for zero-shot (``foundation_s1``) and fine-tuned (``finetune``) runs on stride-1 windows.
+
+    Per cell, every foundation / fine-tuned flavour is tested against Linear and against the best
+    trained model; decoupled flavours against their raw model; fine-tuned variants against their
+    zero-shot base. Only results that cover all stride-1 test windows of the cell are used.
+    Names: ``fm:<result name>`` and ``ft:<variant>``.
+    """
+    rows = []
+    final = set_root / "final"
+    for ddir in sorted(p for p in final.iterdir() if p.is_dir()):
+        for hdir in sorted(p for p in ddir.iterdir() if p.is_dir() and p.name.startswith("H")):
+            h = int(hdir.name[1:])
+            trained = {m: v for m, v in seed_mean_losses(hdir).items() if m not in UNTRAINED}
+            if not trained:
+                continue
+            n = len(next(iter(trained.values())))
+            other = {}
+            for sub, tag in (("foundation_s1", "fm"), ("finetune", "ft")):
+                cdir = set_root / sub / ddir.name / hdir.name
+                if cdir.is_dir():
+                    for m, v in _seed_mean_losses_lenient(cdir).items():
+                        if len(v) == n:
+                            other[f"{tag}:{m}"] = v
+            if not other:
+                continue
+            best = min(trained, key=lambda m: trained[m].mean())
+            base = {"dataset": ddir.name, "pred_len": h}
+            pairs = []
+            for m in other:
+                pairs += [(m, "linear", "fm_vs_linear"), (m, best, "fm_vs_best")]
+                name = m.split(":", 1)[1]
+                if m.startswith("fm:"):
+                    for suf in DECOUPLE_SUFFIXES:
+                        if name.endswith(suf) and f"fm:{name[:-len(suf)]}" in other:
+                            pairs.append((m, f"fm:{name[:-len(suf)]}", "decouple_vs_raw"))
+                elif FT_BASE.get(name) and f"fm:{FT_BASE[name]}" in other:
+                    pairs.append((m, f"fm:{FT_BASE[name]}", "finetune_vs_zeroshot"))
+            L = {**trained, **other}
+            for a, b, kind in pairs:
+                if b not in L:
+                    continue
+                r = dm_test(L[a], L[b], h)
+                rows.append({**base, "kind": kind, "A": a, "B": b, "mse_A": L[a].mean(), "mse_B": L[b].mean(), **r})
+            print(f"{ddir.name} H{h}: {len(other)} foundation/fine-tuned flavours")
+    return pd.DataFrame(rows)
+
+
+def _seed_mean_losses_lenient(cell_dir: Path) -> dict:
+    """Like seed_mean_losses, but skips a flavour whose seeds disagree in window count."""
+    out = {}
+    for mdir in sorted(p for p in cell_dir.iterdir() if p.is_dir()):
+        arrs = [np.load(f).astype(np.float64) for f in sorted(mdir.glob("s*.wmse.npy"))]
+        if arrs and len({len(a) for a in arrs}) == 1:
+            out[mdir.name] = np.mean(arrs, axis=0)
+    return out
+
+
 def _window_losses(e: np.ndarray, h: int) -> np.ndarray:
     c = np.concatenate([[0.0], np.cumsum(e ** 2)])
     return (c[h:] - c[:-h]) / h
@@ -185,7 +250,15 @@ def main() -> None:
     p.add_argument("--results-root", default=str(REPO_ROOT / "results" / "v2"),
                    help="Folder holding <set>/final/**/s*.wmse.npy (the .npy files are not in git).")
     p.add_argument("--out", help="Output CSV (default: results/v2/<set>/dm_tests.csv in this checkout).")
+    p.add_argument("--foundation", action="store_true",
+                   help="Test foundation_s1 + finetune flavours -> results/v2/<set>/dm_tests_foundation.csv")
     a = p.parse_args()
+    if a.foundation:
+        df = run_foundation(Path(a.results_root) / a.set)
+        out = Path(a.out) if a.out else REPO_ROOT / "results" / "v2" / a.set / "dm_tests_foundation.csv"
+        df.to_csv(out, index=False)
+        print(f"{len(df)} tests -> {out}")
+        return
     if a.simulate:
         out = REPO_ROOT / "results" / "v2" / "dm_size_simulation.csv"
         simulate_size().to_csv(out, index=False)
