@@ -21,6 +21,7 @@ teacher forecasts are all scored on the full stride-1 test set with the v2
 import argparse
 import copy
 import json
+import os
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -54,7 +55,41 @@ SPLITS = ("train", "val", "test")
 
 
 def cache_path(teacher: str, dataset: str, horizon: int, cache_dir: Optional[Path] = None) -> Path:
+    """Legacy stage-2 cache (one torch file, float32, loaded fully into RAM). Still read if present."""
     return (cache_dir or CACHE_DIR) / f"{teacher}_{dataset}_H{horizon}.pt"
+
+
+def cache_npy_dir(teacher: str, dataset: str, horizon: int, cache_dir: Optional[Path] = None) -> Path:
+    """Stage-3 cache: a directory with ``meta.json`` and per split ``<split>_y_teacher.npy`` (float32 by
+    default, memory-mapped on load) and ``<split>_last_obs.npy`` (float32 alignment fingerprint).
+
+    Needed because the large caches do not fit a job's RAM when loaded whole (Traffic H720: 37 GB); a memmap
+    reads only the rows a batch needs. ``meta.json`` is written last, so a directory without it is an
+    unfinished build and is rebuilt. Set ``SRP26_TEACHER_CACHE_DTYPE=float16`` to halve the disk use
+    (opt-in; it changes distillation results at the ~1e-4 level, the default float32 does not).
+    """
+    return (cache_dir or CACHE_DIR) / f"{teacher}_{dataset}_H{horizon}"
+
+
+CACHE_DTYPES = {"float32": np.float32, "float16": np.float16}
+
+
+def cache_dtype(name: Optional[str] = None) -> str:
+    name = name or os.environ.get("SRP26_TEACHER_CACHE_DTYPE", "float32")
+    if name not in CACHE_DTYPES:
+        raise ValueError(f"teacher cache dtype '{name}' not in {sorted(CACHE_DTYPES)}")
+    return name
+
+
+def storage_label(dtype: str) -> str:
+    return f"npy-{dtype}-mmap"
+
+
+def teacher_rows(y_teacher, lo: int, hi: int) -> torch.Tensor:
+    """Rows ``lo:hi`` of a cached teacher array (torch tensor or memmap) as a float32 tensor."""
+    if isinstance(y_teacher, torch.Tensor):
+        return y_teacher[lo:hi]
+    return torch.from_numpy(np.asarray(y_teacher[lo:hi], dtype=np.float32))
 
 
 def make_teacher(teacher: str, horizon: int):
@@ -111,6 +146,89 @@ def save_cache(payload: Dict, path: Path) -> None:
     tmp.replace(path)
 
 
+def _check_finite(arr: np.ndarray, name: str) -> None:
+    if not np.isfinite(arr).all():
+        raise FloatingPointError(f"teacher cache {name}: non-finite forecast (float16 overflows above 65504)")
+
+
+def _finish_npy_cache(tmp: Path, out: Path, metadata: Dict) -> None:
+    (tmp / "meta.json").write_text(json.dumps(metadata, indent=1))
+    if out.exists():  # an unfinished earlier build (no meta.json): replace it
+        import shutil
+        shutil.rmtree(out)
+    tmp.replace(out)
+
+
+def save_cache_npy(payload: Dict, out: Path, dtype: Optional[str] = None) -> None:
+    """Write an in-memory payload (as built by ``build_teacher_cache``) in the stage-3 layout."""
+    dtype = cache_dtype(dtype)
+    tmp = out.with_name(out.name + f".tmp{os.getpid()}")
+    tmp.mkdir(parents=True, exist_ok=True)
+    meta = dict(payload["metadata"])
+    meta.update(storage=storage_label(dtype), start_idx_in_full={})
+    for name in SPLITS:
+        y = payload[name]["y_teacher"].numpy().astype(CACHE_DTYPES[dtype])
+        _check_finite(y, name)
+        np.save(tmp / f"{name}_y_teacher.npy", y)
+        np.save(tmp / f"{name}_last_obs.npy", payload[name]["last_obs"].numpy().astype(np.float32))
+        meta["start_idx_in_full"][name] = int(payload[name]["start_idx_in_full"])
+    _finish_npy_cache(tmp, out, meta)
+
+
+@torch.no_grad()
+def build_teacher_cache_npy(bundle: Bundle, teacher: str, horizon: int, out: Path, teacher_fn=None,
+                            batch: int = 128, dtype: Optional[str] = None) -> Path:
+    """Stream teacher forecasts straight into ``.npy`` files (RAM use: one batch)."""
+    dtype = cache_dtype(dtype)
+    teacher_fn = teacher_fn or make_teacher(teacher, horizon)
+    tmp = out.with_name(out.name + f".tmp{os.getpid()}")
+    tmp.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    dss = _split_datasets(bundle)
+    meta_idx = {}
+    for name, ds in dss.items():
+        n, c = len(ds), bundle.spec.channels
+        y = np.lib.format.open_memmap(tmp / f"{name}_y_teacher.npy", mode="w+", dtype=CACHE_DTYPES[dtype],
+                                     shape=(n, horizon, c))
+        last = np.zeros((n, c), dtype=np.float32)
+        off = 0
+        for x, _, _ in DataLoader(ds, batch_size=batch, shuffle=False, drop_last=False):
+            pred = teacher_fn(x).float().cpu().numpy()
+            if pred.shape != (len(x), horizon, c):
+                raise RuntimeError(f"teacher forecast shape {pred.shape}, expected {(len(x), horizon, c)}")
+            p = pred.astype(CACHE_DTYPES[dtype])
+            _check_finite(p, name)
+            y[off:off + len(x)] = p
+            last[off:off + len(x)] = x[:, -1, :].numpy()
+            off += len(x)
+        if off != n:
+            raise RuntimeError(f"teacher produced {off} forecasts for {n} {name} windows")
+        y.flush()
+        del y
+        np.save(tmp / f"{name}_last_obs.npy", last)
+        meta_idx[name] = int(ds.start_idx_in_full)
+        print(f"  [teacher {teacher}] {name}: {n} windows ({time.time() - t0:.1f}s)", flush=True)
+    metadata = {
+        "teacher": teacher, "dataset": bundle.spec.name, "dataset_sha256": bundle.sha256,
+        "pred_len": horizon, "seq_len": SEQ_LEN, "n_windows": {s: len(d) for s, d in dss.items()},
+        "build_time_sec": round(time.time() - t0, 2), "storage": storage_label(dtype), "start_idx_in_full": meta_idx,
+        "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    _finish_npy_cache(tmp, out, metadata)
+    return out
+
+
+def load_cache_npy(out: Path) -> Dict:
+    """Open a stage-3 cache; ``y_teacher`` arrays are read-only memmaps (nothing is loaded into RAM)."""
+    meta = json.loads((out / "meta.json").read_text())
+    payload: Dict[str, object] = {"metadata": meta}
+    for name in SPLITS:
+        payload[name] = {"y_teacher": np.load(out / f"{name}_y_teacher.npy", mmap_mode="r"),
+                         "last_obs": torch.from_numpy(np.load(out / f"{name}_last_obs.npy")),
+                         "start_idx_in_full": int(meta["start_idx_in_full"][name])}
+    return payload
+
+
 def verify_cache(payload: Dict, bundle: Bundle, teacher: str, horizon: int) -> None:
     """Refuse a cache that does not belong to this bundle window-by-window."""
     meta = payload["metadata"]
@@ -130,13 +248,17 @@ def verify_cache(payload: Dict, bundle: Bundle, teacher: str, horizon: int) -> N
 
 
 def load_or_build_cache(bundle: Bundle, teacher: str, horizon: int, cache_dir: Optional[Path] = None) -> Dict:
+    """Legacy float32 ``.pt`` caches (stage 2: ETTh1/ETTh2) are used as they are, so stage-2 results stay
+    reproducible bit for bit; every new cache is built in the memmap layout (float32 unless opted out)."""
     path = cache_path(teacher, bundle.spec.name, horizon, cache_dir)
+    npy = cache_npy_dir(teacher, bundle.spec.name, horizon, cache_dir)
     if path.exists():
-        payload = torch.load(path, map_location="cpu", weights_only=True)
+        payload = torch.load(path, map_location="cpu", weights_only=True)  # metadata left exactly as in stage 2
     else:
-        print(f"[teacher] building {path.name}", flush=True)
-        payload = build_teacher_cache(bundle, teacher, horizon)
-        save_cache(payload, path)
+        if not (npy / "meta.json").exists():
+            print(f"[teacher] building {npy.name}", flush=True)
+            build_teacher_cache_npy(bundle, teacher, horizon, npy)
+        payload = load_cache_npy(npy)
     verify_cache(payload, bundle, teacher, horizon)
     return payload
 
@@ -144,7 +266,8 @@ def load_or_build_cache(bundle: Bundle, teacher: str, horizon: int, cache_dir: O
 class TeacherAlignedDataset(Dataset):
     """Yields ``(x, y, y_teacher, cycle_index)`` with the teacher forecast of window ``i`` at index ``i``."""
 
-    def __init__(self, base: Dataset, y_teacher: torch.Tensor):
+    def __init__(self, base: Dataset, y_teacher):
+        """``y_teacher``: float32 tensor (legacy cache) or memmap (stage-3 cache), read row by row."""
         if len(base) != y_teacher.shape[0]:
             raise ValueError(f"{len(base)} windows vs {y_teacher.shape[0]} teacher forecasts")
         self.base, self.y_teacher = base, y_teacher
@@ -154,7 +277,7 @@ class TeacherAlignedDataset(Dataset):
 
     def __getitem__(self, i: int):
         x, y, cyc = self.base[i]
-        return x, y, self.y_teacher[i], cyc
+        return x, y, teacher_rows(self.y_teacher, i, i + 1)[0], cyc
 
 
 # --------------------------------------------------------------------------
@@ -205,11 +328,11 @@ def make_config(gate: str, epochs_override: Optional[Tuple[int, int]] = None):
 
 
 @torch.no_grad()
-def evaluate_teacher(y_teacher: torch.Tensor, test_ds: Dataset, horizon: int, dt_hours: float, snaive_period: int):
+def evaluate_teacher(y_teacher, test_ds: Dataset, horizon: int, dt_hours: float, snaive_period: int):
     ev = StreamingEvaluator(horizon, dt_hours, torch.device("cpu"))
     off = 0
     for x, y, _ in DataLoader(test_ds, batch_size=EVAL_BATCH, shuffle=False):
-        ev.update(y_teacher[off:off + len(y)], y, snaive=seasonal_naive(x, horizon, snaive_period))
+        ev.update(teacher_rows(y_teacher, off, off + len(y)), y, snaive=seasonal_naive(x, horizon, snaive_period))
         off += len(y)
     return ev.result()
 
@@ -312,15 +435,19 @@ def run_one(set_label: str, dataset: str, horizon: int, student: str, gate: str,
 
 
 def cache_teacher(dataset: str, horizon: int, teacher: str = "timesfm", cache_dir: Optional[Path] = None) -> Path:
+    """Phase-0 job. A legacy ``.pt`` cache is kept; otherwise the stage-3 float16 cache is built (streamed)."""
     path = cache_path(teacher, dataset, horizon, cache_dir)
     if path.exists():
-        print(f"[skip] {path} exists")
+        print(f"[skip] {path} exists (legacy float32 cache)")
         return path
+    npy = cache_npy_dir(teacher, dataset, horizon, cache_dir)
+    if (npy / "meta.json").exists():
+        print(f"[skip] {npy} exists")
+        return npy
     bundle = build_bundle(dataset, SEQ_LEN, horizon, BATCH_SIZE, generator=torch.Generator())
-    payload = build_teacher_cache(bundle, teacher, horizon)
-    save_cache(payload, path)
-    print(f"[done] teacher cache {path} {payload['metadata']['n_windows']}")
-    return path
+    build_teacher_cache_npy(bundle, teacher, horizon, npy)
+    print(f"[done] teacher cache {npy} {json.loads((npy / 'meta.json').read_text())['n_windows']}")
+    return npy
 
 
 def _parse_epochs(s: Optional[str]) -> Optional[Tuple[int, int]]:

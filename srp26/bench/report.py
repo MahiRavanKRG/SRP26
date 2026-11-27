@@ -142,6 +142,31 @@ def foundation_compare(foundation_set: str, trained_set: str = None) -> pd.DataF
     return df
 
 
+def foundation_s1_runs(set_label: str) -> pd.DataFrame:
+    """Stride-1 foundation results (``foundation_s1/``, stage 3): one row per (dataset, H, model, seed).
+
+    These runs are scored on the same stride-1 test windows as the trained final runs, so their
+    ``s<seed>.wmse.npy`` files can enter Diebold--Mariano tests directly.
+    """
+    rows = []
+    for p in sorted((RESULTS / set_label / "foundation_s1").rglob("s*.json")):
+        r = json.loads(p.read_text())
+        m = r["metrics"]
+        rows.append({"dataset": r["dataset"], "pred_len": r["pred_len"], "model": r["model"],
+                     "base_model": r["base_model"], "decouple": r.get("decouple", "none"), "seed": r["seed"],
+                     "n_windows": r["eval_windows"]["n"], "n_parts": r["eval_windows"].get("n_parts", 1),
+                     "mse": m["mse"], "mae": m["mae"], "skill_mse": m.get("skill_mse"),
+                     **{c: m.get(c) for c in BAND_COLS}, "inference_time_sec": r["inference_time_sec"],
+                     "gpu": r["provenance"].get("gpu")})
+    if not rows:
+        raise SystemExit(f"No stride-1 foundation results under {RESULTS / set_label / 'foundation_s1'}")
+    df = pd.DataFrame(rows).sort_values(["dataset", "pred_len", "model", "seed"])
+    out = RESULTS / set_label / "foundation_s1_runs.csv"
+    df.to_csv(out, index=False)
+    print(f"{len(df)} rows -> {out.relative_to(REPO_ROOT)}")
+    return df
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--set")
@@ -149,8 +174,11 @@ def main() -> None:
     p.add_argument("--foundation-compare", metavar="SET",
                    help="Score trained final runs on the foundation models' stride-H windows.")
     p.add_argument("--trained-set", help="Set holding the trained final runs (default: same as --foundation-compare).")
+    p.add_argument("--foundation-s1", metavar="SET", help="Aggregate stride-1 foundation results (stage 3).")
     a = p.parse_args()
-    if a.foundation_compare:
+    if a.foundation_s1:
+        foundation_s1_runs(a.foundation_s1)
+    elif a.foundation_compare:
         foundation_compare(a.foundation_compare, a.trained_set)
     elif a.compare:
         compare(*a.compare)
