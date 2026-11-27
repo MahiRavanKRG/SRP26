@@ -133,7 +133,7 @@ wait
 def cmd_submit(ssh: paramiko.SSHClient, jobs: str, name: str, shards: int, concurrent: int,
                time: str, mem: str, python: str = ".venv/bin/python", module: str = "srp26.bench.run", gpu: str = "6000",
                pack: int = 1, extra: str = "") -> None:
-    script = SLURM.format(name=name, mem=mem, time=time, last=shards - 1, concurrent=concurrent, cpus=4 * pack,
+    script = SLURM.format(name=name, mem=mem, time=time, last=shards - 1, concurrent=concurrent, cpus=max(4, 2 * pack),
                           root=REMOTE_DIR, jobs=jobs, total=shards * pack, pack=pack, python=python, module=module,
                           gpu=gpu, extra=extra)
     sftp = ssh.open_sftp()
