@@ -183,7 +183,7 @@ def main() -> None:
     s.add_argument("--phase-name", required=True)
     s.add_argument("--shards", type=int, default=16)
     s.add_argument("--concurrent", type=int, default=8)
-    s.add_argument("--time", default="24:00:00")
+    s.add_argument("--time", default="3-00:00:00")
     s.add_argument("--mem", default="32G")
     s.add_argument("--python", default=".venv/bin/python", help="e.g. envs/ttm/.venv/bin/python for TTM jobs")
     s.add_argument("--module", default="srp26.bench.run", help="e.g. srp26.bench.foundation for TTM jobs")
