@@ -89,7 +89,7 @@ RECIPES: Dict[str, Dict[str, object]] = {
              "max_epochs": 50, "patience": 10, "batch_size": 64, "grad_clip": None, "precision": "fp32",
              "frozen": "backbone"},
 }
-SERIES_BATCH = {"chronos_t5": 64, "chronos_bolt": 128, "ttm": 256}
+SERIES_BATCH = {"chronos_t5": 64, "chronos_bolt": 128, "ttm": 256, "ttm_r2": 256}
 
 
 # --------------------------------------------------------------------------

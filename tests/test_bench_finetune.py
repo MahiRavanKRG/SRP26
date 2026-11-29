@@ -141,3 +141,9 @@ def test_make_jobs(tmp_path):
     assert {j["horizon"] for j in lists["ttm"] if j["variant"] == "ttm_r2_ft"} == {96, 192, 336, 720}
     n_chronos = 4 * 8 * 4 * 3
     assert len(jobs) == n_chronos + 8 * 3 + 8 * 4 * 3
+
+
+def test_every_variant_base_has_a_batch_size():
+    """Regression: ttm_r2_ft failed on the cluster with KeyError 'ttm_r2' (SERIES_BATCH had no entry)."""
+    from srp26.bench.finetune import SERIES_BATCH, VARIANTS
+    assert {v["base"] for v in VARIANTS.values()} <= set(SERIES_BATCH)
