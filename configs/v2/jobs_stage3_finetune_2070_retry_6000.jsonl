@@ -1,0 +1,8 @@
+{"phase": "finetune", "dataset": "ETTm1", "horizon": 192, "variant": "chronos_t5_lora", "seed": 2024, "eval_stride": 1, "est_stride1_eval_sec": 1794}
+{"phase": "finetune", "dataset": "ETTm1", "horizon": 192, "variant": "chronos_t5_lora", "seed": 2025, "eval_stride": 1, "est_stride1_eval_sec": 1794}
+{"phase": "finetune", "dataset": "ETTm1", "horizon": 192, "variant": "chronos_t5_lora", "seed": 2026, "eval_stride": 1, "est_stride1_eval_sec": 1794}
+{"phase": "finetune", "dataset": "ETTm2", "horizon": 192, "variant": "chronos_t5_lora", "seed": 2024, "eval_stride": 1, "est_stride1_eval_sec": 1809}
+{"phase": "finetune", "dataset": "weather", "horizon": 192, "variant": "chronos_t5_lora", "seed": 2024, "eval_stride": 1, "est_stride1_eval_sec": 4718}
+{"phase": "finetune", "dataset": "ETTm1", "horizon": 192, "variant": "chronos_t5_lora_fourier", "seed": 2024, "eval_stride": 1, "est_stride1_eval_sec": 1828}
+{"phase": "finetune", "dataset": "ETTm2", "horizon": 192, "variant": "chronos_t5_lora_fourier", "seed": 2024, "eval_stride": 1, "est_stride1_eval_sec": 1862}
+{"phase": "finetune", "dataset": "weather", "horizon": 192, "variant": "chronos_t5_lora_fourier", "seed": 2024, "eval_stride": 1, "est_stride1_eval_sec": 4864}
