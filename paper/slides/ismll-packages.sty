@@ -1,0 +1,135 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ismll-packages}[2020/10/03 package ismll-packages]
+
+% region option-processing -------------------------------------------------------------
+\DeclareOption{ngerman}{\PassOptionsToPackage {ngerman} {babel} }
+\DeclareOption{english}{\PassOptionsToPackage {english} {babel} }
+%\DeclareOption{biblatex}{
+%  \RequirePackage[backend=biber, style=alphabetic]{biblatex}
+%}
+\ExecuteOptions{english}
+\ProcessOptions\relax
+% endregion option-processing ----------------------------------------------------------
+
+
+% region beamer ------------------------------------------------------------------------
+\@ifclassloaded{beamer}{%
+	\RequirePackage{appendixnumberbeamer}
+	\RequirePackage{outlines}
+	\RequirePackage{enumitem}  %customize enumerate
+	% restore item labels in beamer
+	\setlist[itemize]{%
+		label=\usebeamerfont*{itemize item}%
+		\usebeamercolor[fg]{itemize item}
+		\usebeamertemplate{itemize item}}
+	% fixes Tex capacity exceeded error
+	% SEE: https://tex.stackexchange.com/q/24371/
+	\setlist[enumerate]{label=\arabic*.}
+
+	% Patches Enumitem with beamer
+	% SEE: https://tex.stackexchange.com/a/31524
+	\makeatletter
+	\patchcmd{\@listI}{\itemsep3\p@}{\itemsep2em}{}{}
+	\makeatother
+
+
+	% Soul pacakge fix for beamer
+	% SEE: https://tex.stackexchange.com/q/41683/
+	\RequirePackage{soul}
+	\makeatletter
+	\let\HL\hl
+	\renewcommand\hl{%
+		\let\set@color\beamerorig@set@color
+		\let\reset@color\beamerorig@reset@color
+		\HL}
+	\makeatother
+}{% load beamer incompatible pacakges
+	\RequirePackage{outlines}
+	\RequirePackage{enumitem} %customize enumerate
+	\RequirePackage{amsmath,amsfonts,amssymb,amsthm}
+}%
+% endregion beamer ---------------------------------------------------------------------
+
+% region algorithms --------------------------------------------------------------------
+%\usepackage[algoruled, noend, vlined, linesnumbered]{algorithm2e}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{minted}[2024-10-07]% chktex 8
+%\tcbuselibrary{listings}
+%\tcbuselibrary{listingsutf8}
+\tcbuselibrary{minted}
+% endregion algorithms -----------------------------------------------------------------
+
+
+% region language ----------------------------------------------------------------------
+%\RequirePackage[T1]{fontenc}
+%\RequirePackage[utf8]{inputenc}
+%\RequirePackage{lmodern}
+\RequirePackage{babel}
+\RequirePackage[protrusion, expansion, tracking]{microtype} % improved typesetting
+\RequirePackage{csquotes}  % augmented quotation system
+\RequirePackage{hyperref}
+\RequirePackage{ragged2e} % This package provides new commands and environments for setting ragged text which are easy to configure to allow hyphenation.
+% endregion language -------------------------------------------------------------------
+
+
+% region math-packages -----------------------------------------------------------------
+\RequirePackage{mathtools}
+\RequirePackage{physics}
+\RequirePackage{empheq}
+\RequirePackage{cancel}  % strikethrough equations
+% endregion math-packages --------------------------------------------------------------
+
+% region color & graphics --------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{color}
+\RequirePackage{xcolor}
+\RequirePackage{soul}
+\RequirePackage{wrapfig}
+\RequirePackage{svg}
+% endregion color & graphics -----------------------------------------------------------
+
+% region latex-programming -------------------------------------------------------------
+\RequirePackage{xstring}   % evaluate and compare strings
+\RequirePackage{etoolbox}  % TeX programming and or not etc
+% endregion latex-programming ----------------------------------------------------------
+
+
+% region tikz-packages -----------------------------------------------------------------
+\RequirePackage{tikz, pgfplots, tikz-cd}
+\pgfplotsset{compat=newest}
+\usetikzlibrary{calc,graphs,patterns,angles,quotes,plotmarks, decorations.markings,matrix,arrows,shapes}
+% endregion tikz-packages --------------------------------------------------------------
+
+
+% region tables, figures, etc ----------------------------------------------------------
+\RequirePackage{float}
+\RequirePackage{array}    % improved reimplementation of tabular and array
+\RequirePackage{tabu}     % make row bold
+\RequirePackage{multirow} % Create tabular cells spanning multiple rows
+\RequirePackage{multicol} % An environment for multicolumn output∗†
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{tablefootnote} % Footnotes in tables
+\RequirePackage{pgfplotstable}
+%\RequirePackage{colortbl}     % color column or row
+\RequirePackage{subcaption}    % figures side by side
+%\RequirePackage{caption}      % outdated
+%\RequirePackage{subfloat}     % no subcaptions!
+%\RequirePackage{subfig}       % outdated!
+%\RequirePackage{subfigure}    % deprecated!!
+\RequirePackage{pdfpages}      % for including "animated" pdf plots
+\RequirePackage{adjustbox}
+% endregion tables, figures, etc -------------------------------------------------------
+
+
+% region misc packages -----------------------------------------------------------------
+\RequirePackage{lipsum}             % blindtext
+\RequirePackage[pangram]{blindtext} % Lipsum in languages
+\RequirePackage{textpos}
+% region misc packages -----------------------------------------------------------------
+
+% region fonts -------------------------------------------------------------------------
+\RequirePackage{upgreek}
+\RequirePackage{dsfont}
+\RequirePackage{mathrsfs}
+% endregion fonts ----------------------------------------------------------------------

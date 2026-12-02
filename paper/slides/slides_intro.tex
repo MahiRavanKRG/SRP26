@@ -1,0 +1,434 @@
+% SRP26 presentation, beginner version: introduces the field, then our first model, the
+% foundation-model experiments, and finally the analytical breakdown. Same ISMLL template
+% (ismll-slides.cls) as slides.tex. Numbers from ../v3_learnings/tables/numbers.tex.
+% Compile: pdflatex slides_intro.tex (twice)
+\documentclass[aspectratio=169, 11pt, invertlogo]{ismll-slides}
+\usetheme[block=fill, background=light, progressbar=foot, numbering=counter]{metropolis}
+\setbeamertemplate{blocks}[default]
+
+\usetikzlibrary{positioning,arrows.meta,decorations.pathreplacing}
+\usepgfplotslibrary{groupplots}
+\input{../v3_learnings/tables/numbers.tex}
+\graphicspath{{../poster/figures/}}
+
+\definecolor{mOrange}{HTML}{EB811B}
+\definecolor{mTeal}{HTML}{23373B}
+\definecolor{mLight}{HTML}{F4F4F2}
+\definecolor{inkTwo}{HTML}{52514E}
+\definecolor{good}{HTML}{2A78D6}
+\definecolor{bad}{HTML}{E34948}
+\definecolor{bSlow}{HTML}{EB6834}
+\definecolor{bDaily}{HTML}{1BAF7A}
+\definecolor{bFast}{HTML}{C98500}
+
+\newcommand{\takeaway}[1]{\begin{tcolorbox}[enhanced, colback=mLight, colframe=mLight, arc=0pt,
+  boxrule=0pt, borderline west={1mm}{0pt}{mOrange}, left=2mm, top=1mm, bottom=1mm]
+  \textbf{#1}\end{tcolorbox}}
+\newcommand{\src}[1]{{\scriptsize\color{inkTwo}#1}}
+% a quote from one of the two position papers
+\newcommand{\paperquote}[2]{\begin{tcolorbox}[enhanced, colback=mTeal, colframe=mTeal, arc=0pt,
+  boxrule=0pt, left=3mm, right=3mm, top=1.5mm, bottom=1.5mm]
+  \color{white}\itshape ``#1''\par\vspace{0.5mm}\hfill\upshape\footnotesize --- #2\end{tcolorbox}}
+\tikzset{pstep/.style={draw=mTeal, fill=mLight, rounded corners=1mm, align=center,
+  font=\small, inner sep=1mm, minimum height=11mm, text width=22mm},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6mm, mOrange}}
+\pgfplotsset{compat=1.18}
+\newcommand{\saqur}{Saqur et al.\ (2026), \textit{Seeking SOTA}}
+\newcommand{\moretti}{Moretti et al.\ (ICML 2026)}
+
+\title{Taking Frequency-Domain Forecasting Apart}
+\subtitle{What we tried, what broke, and what we learned --- an introduction}
+\author{Aaditya Chaturvedi \and Philip Gentner \and Abdelhadi Hadj Sahraoui \and Syed Natiq Hussain Shah \and Mohamad Taleb}
+\institute{Supervisor: Jung Min Choi\\Student Research Project 2026 \textbullet{} Information Systems and Machine Learning Lab (ISMLL), University of Hildesheim}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{The story in four parts}
+\begin{enumerate}
+  \item \textbf{The field:} what forecasting is, and what ``frequency domain'' means
+  \item \textbf{Our first steps:} we built a model, CycleNet-Pro
+  \item \textbf{Poking at foundation models:} can huge pretrained models do it for us?
+  \item \textbf{The analytical breakdown:} taking every ingredient apart, fairly
+\end{enumerate}
+\vspace{3mm}
+\takeaway{Spoiler: frequency tricks help only when a stable, repeating cycle carries the error.}
+\end{frame}
+
+% =====================================================================================
+\section{Part 1: The field}
+
+\begin{frame}{What is time-series forecasting?}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=4.6cm, axis lines=left, xtick=\empty, ytick=\empty,
+  xlabel={time}, ylabel={value}, xmin=0, xmax=12, ymin=-1.8, ymax=2.2, clip=false]
+  \addplot[domain=0:8, samples=160, thick, mTeal] {sin(deg(2*pi*x/2))*0.9 + 0.08*x + 0.15*sin(deg(9*x))};
+  \addplot[domain=8:12, samples=80, thick, dashed, mOrange] {sin(deg(2*pi*x/2))*0.9 + 0.08*x};
+  \draw[decorate, decoration={brace, amplitude=4pt}] (axis cs:0,1.7) -- node[above=3pt]{\small past (lookback)} (axis cs:8,1.7);
+  \draw[decorate, decoration={brace, amplitude=4pt}] (axis cs:8,1.7) -- node[above=3pt]{\small future (horizon)} (axis cs:12,1.7);
+  \draw[densely dotted, inkTwo] (axis cs:8,-1.8) -- (axis cs:8,2.2);
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{itemize}
+  \item A \textbf{time series}: measurements over time
+  \item \textbf{Forecasting}: look at the recent past, predict the next values
+  \item Examples: electricity demand, road traffic, weather, solar power
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\src{In our study the model sees the last 336 steps (two weeks of hourly data) and predicts the next 96 to 720.}
+\end{frame}
+
+\begin{frame}{Multivariate and lightweight}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Multivariate}
+\begin{itemize}
+  \item Many series at once: 321 electricity customers, 862 road sensors (Traffic), 21 weather variables
+  \item Question: should the model look at all channels together, or each on its own?
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Lightweight}
+\begin{itemize}
+  \item Small models: from a single linear layer to a few hundred thousand parameters
+  \item Train in minutes on one GPU
+  \item Surprisingly, such models often match big Transformers on the standard benchmarks
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What a time series is made of}
+\begin{columns}[c]
+\begin{column}{0.56\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5.6cm, axis lines=left, xtick=\empty,
+  ytick={4.2,2.4,0.4,-1.4}, yticklabels={level, slow, daily, fast}, xmin=0, xmax=14, ymin=-2, ymax=5,
+  xlabel={\small time (two weeks)}]
+  \addplot[domain=0:14, thick, good] {4.2};
+  \addplot[domain=0:14, samples=100, thick, bSlow] {2.4+0.6*sin(deg(2*pi*x/14))};
+  \addplot[domain=0:14, samples=300, thick, bDaily] {0.4+0.7*sin(deg(2*pi*x))};
+  \addplot[domain=0:14, samples=400, thick, bFast] {-1.4+0.3*sin(deg(23*x))*cos(deg(7*x))};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{itemize}
+  \item \textcolor{good}{\textbf{Level}}: the average value
+  \item \textcolor{bSlow}{\textbf{Slow}}: drifts over days and weeks
+  \item \textcolor{bDaily}{\textbf{Daily}}: the day/night rhythm
+  \item \textcolor{bFast}{\textbf{Fast}}: hour-to-hour wiggles, mostly noise
+\end{itemize}
+\vspace{2mm}
+Add the four together and you get the real series.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The frequency domain in one idea}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+  \item Any series can be written as a \textbf{sum of waves} (Fourier)
+  \item A daily cycle becomes \emph{one} spike at ``once per day''
+  \item Like an audio equaliser: bass, mid, treble
+\end{itemize}
+\vspace{2mm}
+\textbf{The hope:} if repeating patterns are easy to see as waves, a model that works with waves should forecast better.
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=4.4cm, axis lines=left, ybar, bar width=5pt, bar shift=0pt, ymin=0,
+  xlabel={\small cycles per day}, ylabel={\small strength}, ytick=\empty,
+  xtick={0,1,2,3}, xmin=-0.3, xmax=3.6]
+  \addplot[fill=good, draw=none] coordinates {(0,2.2)};
+  \addplot[fill=bSlow, draw=none] coordinates {(0.15,1.2) (0.3,0.7)};
+  \addplot[fill=bDaily, draw=none] coordinates {(1,2.6) (2,0.8)};
+  \addplot[fill=bFast, draw=none] coordinates {(2.6,0.25) (2.9,0.2) (3.2,0.3) (3.5,0.2)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\src{Popular models built on this idea: FITS, FreTS, TimesNet, CycleNet.}
+\end{frame}
+
+\begin{frame}{How do we know a forecast is good?}
+\begin{itemize}
+  \item \textbf{Error}: mean squared error (MSE) between forecast and truth. Lower is better.
+  \item \textbf{A simple baseline}: ``tomorrow looks like today'' (seasonal naive). A model must beat it.
+  \item \textbf{A fair race}: same data, same budget, several random seeds for every model
+  \item \textbf{Is the gap real?} A statistical test (Diebold--Mariano) asks: could this difference be luck?
+\end{itemize}
+\vspace{2mm}
+\takeaway{If two models differ by 0.5\% and the test says ``could be luck'', there is no winner.}
+\end{frame}
+
+% =====================================================================================
+\section{Part 2: Our first steps}
+
+\begin{frame}{Our first idea: CycleNet-Pro}
+\begin{center}
+\begin{tikzpicture}[node distance=6mm]
+  \node[pstep] (a) {past values};
+  \node[pstep, right=of a, fill=mTeal, text=white] (b) {subtract the\\learned cycle};
+  \node[pstep, right=of b] (c) {small network\\on the rest};
+  \node[pstep, right=of c, fill=mTeal, text=white] (d) {add the\\cycle back};
+  \node[pstep, right=of d] (e) {forecast};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item \textbf{Learned cycle} (from CycleNet): the model memorises one typical day or week
+  \item \textbf{Our additions}: find the cycle length automatically (FFT + autocorrelation); swap in different small networks (linear, MLP, CNN, a spectral mixer)
+\end{itemize}
+\takeaway{The plan: show that this frequency-aware model beats its competitors.}
+\end{frame}
+
+\begin{frame}{Early results looked great \dots\ then we checked}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{What we had (October)}
+\begin{itemize}
+  \item Big wins over DLinear on some datasets
+  \item New spectral error metrics that favoured our model
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{What a careful audit found}
+\begin{itemize}
+  \item Some metrics were wrong or could reward worse forecasts
+  \item Numbers came from different setups and papers
+  \item One ``breakdown'' of DLinear disappeared in a fair run
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\takeaway{So we rebuilt everything: one fair arena for all models.}
+\end{frame}
+
+\begin{frame}{One fair arena}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[pstep] (a) {8 datasets\\4 horizons};
+  \node[pstep, right=of a] (b) {\nTrained{} trained\\models};
+  \node[pstep, right=of b] (c) {3 seeds\\\nRuns{} runs};
+  \node[pstep, right=of c] (d) {error of every\\forecast window};
+  \node[pstep, right=of d, fill=mTeal, text=white] (e) {significance\\tests};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Same data splits, same training budget, learning rate tuned for every model
+  \item Repeated on a second machine: \xmAgree{} results agree
+  \item \nDMTests{} statistical tests between models
+\end{itemize}
+\end{frame}
+
+% =====================================================================================
+\section{Part 3: Poking at foundation models}
+
+\begin{frame}{What is a foundation model?}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+  \item Like a large language model, but for time series
+  \item Pretrained on huge amounts of data from many domains
+  \item Used \textbf{zero-shot}: no training on our data at all
+  \item We tried TimesFM-2.5 (Google), Chronos-Bolt and Chronos-T5 (Amazon), TTM (IBM)
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\takeaway{Question: if a huge model already knows about cycles, do we still need frequency tricks?}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Two ideas we tested with them}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{1. Fourier decoupling}
+\begin{itemize}
+  \item Remove the 3 strongest waves ourselves
+  \item Let the foundation model forecast only the rest
+  \item Add the waves back
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{2. Spectral distillation}
+\begin{itemize}
+  \item The big model acts as a \emph{teacher}
+  \item Our small model learns to match its frequency content
+  \item Goal: big-model knowledge at small-model cost
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What happened}
+\begin{columns}[c]
+\begin{column}{0.56\textwidth}
+\includegraphics[width=\linewidth]{fig_foundation_slide.pdf}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{itemize}
+  \item TimesFM beats ``same as yesterday'' in \fmTimesFMTwoFiveVsSnWins{} cases, but a simple trained linear model in only \fmTimesFMTwoFiveVsLinWins
+  \item Fourier decoupling never helped TimesFM (\fdecTimesFMTwoFiveImproved)
+  \item Distillation acted like extra regularisation, not like a teacher
+\end{itemize}
+\end{column}
+\end{columns}
+\paperquote{foundation models, despite their complexity, often struggle to consistently outperform well-tuned supervised baselines}{\saqur, summarising prior work}
+\end{frame}
+
+% =====================================================================================
+\section{Part 4: The analytical breakdown}
+
+\begin{frame}{The tool: split every error into bands}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\[
+\text{error}=\textcolor{good}{\text{level}}+\textcolor{bSlow}{\text{slow}}+\textcolor{bDaily}{\text{daily}}+\textcolor{bFast}{\text{fast}}
+\]
+\begin{itemize}
+  \item Exact: the four parts add up to the total error
+  \item Tells us \emph{which kind of pattern} a model gets wrong
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\takeaway{A cycle-based model can only fix the daily part. If the error is elsewhere, no frequency trick can help.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Finding 1: there is no clear winner}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}
+\includegraphics[width=\linewidth]{fig_ties_slide.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{itemize}
+  \item In only \dmWinnerSig{} of \nCells{} cases is the best model clearly better than the runner-up
+  \item Typically \dmTieMed{} of \nTrained{} models are statistically tied
+\end{itemize}
+\end{column}
+\end{columns}
+\paperquote{often leads to an illusion of progress}{\saqur}
+\end{frame}
+
+\begin{frame}{Finding 2: where the error lives}
+\centering
+\includegraphics[width=0.78\textwidth]{fig_bands_slide.pdf}\par
+\raggedright
+\takeaway{On drifting data (ETTh2, ETTm2, Weather) \levslowShareEhTwo\%, \levslowShareEmTwo\%, \levslowShareWeather\% of the error is level + slow: unreachable for cycle tricks.}
+\paperquote{Illusory Gains from Periodicity-Dominant Benchmarks}{\saqur, title}
+\end{frame}
+
+\begin{frame}{Finding 3: a cycle helps only when it is real}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\linewidth]{fig_cycle_slide.pdf}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{itemize}
+  \item Adding the learned cycle helps on Solar, Traffic, ETTm2 \dots
+  \item \dots\ but hurts on ETTh2, which has no stable cycle
+  \item Electricity: the weekly cycle beats the daily one our method picked
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Choose the cycle by testing it, not by the strongest spike.}
+\end{frame}
+
+\begin{frame}{Finding 4: switching to waves alone changes nothing}
+\begin{itemize}
+  \item We fed the same simple model the series as waves (Fourier, cosine, wavelets) instead of raw values
+  \item Difference: about $\cmprFFTLinvsLinear\%$ (Fourier), $\cmpDCTLinvsLinear\%$ (cosine)
+  \item Why: rewriting the same information in another ``language'' gives a linear model nothing new to learn
+\end{itemize}
+\vspace{2mm}
+\takeaway{Frequency methods only help when they also change what the model can do: cut, reshape or transform the waves.}
+\end{frame}
+
+\begin{frame}{Finding 5: what bigger models actually fix}
+\begin{itemize}
+  \item Bigger models (MLP, PatchTST) win on Solar and Weather
+  \item Most of their gain is in the \textcolor{good}{\textbf{level}}: getting the average right (day vs.\ night, weather regimes), not the wave shape
+  \item A cheaper fix could be calendar information (hour of day, weekday)
+\end{itemize}
+\vspace{1mm}
+\paperquote{simple models, properly configured as hybrid global-local with exogenous inputs, can match the SOTA}{\moretti}
+\end{frame}
+
+\begin{frame}{What we learned about doing research}
+\begin{enumerate}
+  \item Change one thing at a time, and check it in several models
+  \item Know what a comparison really changes (our cycle also added per-channel parameters)
+  \item Test a technique in the setting it was designed for
+  \item Always include simple baselines
+  \item Measure where the error is \emph{before} building something new
+\end{enumerate}
+\vspace{1mm}
+\paperquote{differences in crucial design dimensions are overlooked when comparing architectures}{\moretti}
+\end{frame}
+
+\begin{frame}{Further team models}
+\begin{center}
+\begin{tcolorbox}[enhanced, colback=mLight, frame hidden, borderline={0.4mm}{0pt}{mOrange, dashed},
+  width=0.85\textwidth, height=45mm, arc=0pt]
+\centering\vfill
+{\color{inkTwo}Team members are evaluating further models in the same arena.\\Results will be added here.}
+\vfill
+\end{tcolorbox}
+\end{center}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}
+  \item We set out to build a better frequency-domain forecaster
+  \item In a fair arena, the good small models are almost tied
+  \item Foundation models and our frequency add-ons did not change that
+  \item The error breakdown explains why: on many datasets the error is not in the cycles
+\end{itemize}
+\vspace{3mm}
+\takeaway{Frequency-domain modelling helps only when a stable cycle carries the error.}
+\end{frame}
+
+\begin{frame}[standout]
+Thank you!\\[3mm]
+{\normalsize Questions?}
+\end{frame}
+
+\appendix
+\begin{frame}{Glossary}
+\small
+\begin{tabular}{@{}p{0.24\textwidth}p{0.7\textwidth}@{}}
+\toprule
+Lookback / horizon & how far back the model looks / how far ahead it predicts \\
+MSE & mean squared error: average of (forecast $-$ truth)$^2$ \\
+Seasonal naive & baseline that repeats the last day or week \\
+Seed & random starting point of training; we use three per model \\
+Diebold--Mariano test & statistical test: is one model's error really lower than another's? \\
+Fourier transform & rewrites a series as a sum of waves \\
+Foundation model & large model pretrained on many datasets, used without retraining \\
+Zero-shot & applied to new data with no training on it \\
+Distillation & a small model learns from a large model's outputs \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{References}
+\small
+\begin{itemize}
+  \item R.~Saqur, C.~Bergmeir, B.~Horvath, D.~Schmidt, F.~Rudzicz, T.~Lyons (2026). \emph{Seeking SOTA: Time-Series Forecasting Must Adopt Taxonomy-Specific Evaluation to Dispel Illusory Gains.} arXiv:2603.15506.
+  \item V.~Moretti, I.~Marisca, C.~Alippi, A.~Cini (2026). \emph{Position: Current Benchmarking Hinders Real Progress in Deep Learning for Time Series Forecasting.} ICML 2026.
+  \item Our paper: \emph{Taking Frequency-Domain Forecasting Apart: Lessons from an Exploratory Study of Lightweight Multivariate Models} (SRP 2026).
+\end{itemize}
+\end{frame}
+\end{document}

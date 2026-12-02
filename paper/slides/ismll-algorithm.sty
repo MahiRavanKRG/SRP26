@@ -1,0 +1,27 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ismll-algorithm}[2023/02/02 package ismll-algorithm]
+
+\RequirePackage{algorithm}
+\RequirePackage[noend]{algpseudocode}
+%\RequirePackage[noend]{algpseudocodex}
+
+% Mulitline Input/Output
+\algblock{Inputs}{EndInputs}
+\algnotext{EndInputs}
+\algblock{Outputs}{EndOutputs}
+\algnotext{EndOutputs}
+\newcommand{\Item}[2]{\State \makebox[2em][l]{#1}#2}
+
+% Inline Input/Output
+\algnewcommand\algorithmicinput{\textbf{Input:}}
+\algnewcommand\algorithmicoutput{\textbf{Output:}}
+\algnewcommand\Input{\item[\algorithmicinput]}%
+\algnewcommand\Output{\item[\algorithmicoutput]}%
+
+% additional keywords
+\algnewcommand\algorithmicbreak{\textbf{break}}
+\algnewcommand\algorithmicraise{\textbf{raise}}
+\algnewcommand\algorithmiassert{\textbf{assert}}
+\algnewcommand\Break{\algorithmicbreak{} }%  keep the space after `{}`!
+\algnewcommand\Raise{\algorithmicraise{} }%  keep the space after `{}`!
+\algnewcommand\Assert{\algorithmicassert{} }%  keep the space after `{}`!

@@ -272,6 +272,8 @@ def main():
 
     # ---------------- Band decomposition -----------------------------------
     m = r.groupby(["dataset", "pred_len", "model"])[BANDS + ["mse", "slow_fvu", "daily_fvu", "fast_fvu"]].mean()
+    # a band with no frequency bin at this horizon (e.g. slow > 36 h at H=96 on 15-min data) holds no error
+    m[BANDS] = m[BANDS].fillna(0.0)
     macros["parsevalMaxErr"] = f"{(m[BANDS].sum(axis=1) - m.mse).abs().max():.0e}"
     ref = m.xs("cyclenet_pro_linear_ci", level=2)
     share = ref[BANDS].div(ref.mse, axis=0).groupby(level=0).mean() * 100

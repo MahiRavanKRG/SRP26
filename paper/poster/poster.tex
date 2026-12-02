@@ -1,0 +1,190 @@
+% SRP26 A3 portrait poster.
+% Style follows the ISMLL LaTeX templates (Beamer, Metropolis colours, Fira Sans, official
+% University of Hildesheim logo from https://www.uni-hildesheim.de/gitlab/ismll/latex-templates).
+% Every result number comes from ../v3_learnings/tables/numbers.tex (make_tables.py);
+% figures come from make_poster_figs.py. Compile: pdflatex poster.tex
+\documentclass[final]{beamer}
+\usepackage[orientation=portrait,size=a3,scale=1.5]{beamerposter}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault]{FiraSans}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{qrcode}
+\input{../v3_learnings/tables/numbers.tex}
+
+% link behind the QR code (change if the paper is hosted elsewhere)
+\newcommand{\qrurl}{https://github.com/MahiRavanKRG/SRP26}
+
+% ---- ISMLL / Metropolis colours ------------------------------------------------
+\definecolor{mDarkTeal}{HTML}{23373B}
+\definecolor{mOrange}{HTML}{EB811B}
+\definecolor{mLight}{HTML}{F4F4F2}
+\definecolor{inkTwo}{HTML}{52514E}
+\definecolor{good}{HTML}{2A78D6}
+\definecolor{bad}{HTML}{E34948}
+\setbeamercolor{normal text}{fg=mDarkTeal}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\textcolor{mOrange}{\raisebox{0.15ex}{$\blacktriangleright$}}}
+\setlength{\parindent}{0pt}
+
+\newlength{\colgap}\setlength{\colgap}{6mm}
+\newlength{\halfw}\setlength{\halfw}{\dimexpr(\textwidth-\colgap)/2\relax}
+
+% section box: dark-teal title bar with orange top rule
+\newtcolorbox{pbox}[2][]{enhanced, colback=white, colframe=white, boxrule=0pt,
+  arc=0pt, left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  title={\large\bfseries #2}, coltitle=white, colbacktitle=mDarkTeal,
+  toptitle=0.8mm, bottomtitle=0.8mm, borderline north={1mm}{0pt}{mOrange}, #1}
+% one chart = bold takeaway line + figure + caption
+\newcommand{\takeaway}[1]{{\bfseries\color{mDarkTeal}#1}\par\vspace{1mm}}
+\newcommand{\capnote}[1]{{\small\color{inkTwo}#1}\par}
+% numbered "icon" for the lessons
+\newcommand{\icon}[1]{\tikz[baseline=(n.base)]\node[circle,fill=mOrange,text=white,font=\bfseries,
+  inner sep=0pt,minimum size=1.25em](n){#1};}
+% pipeline step
+\tikzset{pstep/.style={draw=mDarkTeal, fill=mLight, rounded corners=1.5mm, align=center,
+  font=\small, inner sep=1.2mm, minimum height=13mm, text width=24mm},
+  arr/.style={-{Stealth[length=2.5mm]}, line width=0.8mm, mOrange}}
+
+\begin{document}
+\begin{frame}[t]
+% ================================ HEADER: logo · title · authors · supervisor · QR ==
+\begin{columns}[c,totalwidth=\textwidth]
+\begin{column}{0.11\textwidth}
+  \includegraphics[width=\linewidth]{logos/uni-hildesheim-official.pdf}
+\end{column}
+\begin{column}{0.76\textwidth}
+  {\fontsize{28}{32}\selectfont\bfseries\color{mDarkTeal}Taking Frequency-Domain Forecasting Apart\par}
+  \vspace{1mm}
+  {\color{inkTwo}Lessons from an exploratory study of lightweight multivariate models\par}
+  \vspace{1.5mm}
+  {\small\bfseries Aaditya Chaturvedi \;\textbullet\; Philip Gentner \;\textbullet\; Abdelhadi Hadj Sahraoui \;\textbullet\;
+   Syed Natiq Hussain Shah \;\textbullet\; Mohamad Taleb\par}
+  {\small Supervisor: Jung Min Choi \quad|\quad Student Research Project 2026 \quad|\quad ISMLL, University of Hildesheim\par}
+\end{column}
+\begin{column}{0.1\textwidth}
+  \centering\qrcode[height=0.9\linewidth]{\qrurl}\\[0.5mm]
+  {\tiny\color{inkTwo}paper \& code}
+\end{column}
+\end{columns}
+\vspace{0.5mm}
+{\color{mOrange}\rule{\textwidth}{1mm}}
+\vspace{0mm}
+
+% ================================ HEADLINE ======================================
+\begin{tcolorbox}[enhanced, colback=mDarkTeal, colframe=mDarkTeal, arc=0pt, boxrule=0pt,
+  left=5mm, right=5mm, top=2.5mm, bottom=2.5mm]
+\centering\color{white}\Large\bfseries
+``Frequency-domain modelling helps only when a stable cycle carries the error.''
+\end{tcolorbox}
+\vspace{1.5mm}
+
+% ================================ 1 MOTIVATION | 2 HOW WE TESTED ================
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{\halfw}
+\begin{pbox}[height=58mm]{1\quad Motivation \& question}
+\begin{itemize}
+  \item We built \textbf{CycleNet-Pro}, a frequency-domain forecaster with an explicit periodic state.
+  \item A metric audit led to a \textbf{controlled re-run} of all models in one harness. CycleNet-Pro did not win.
+\end{itemize}
+\vspace{1mm}
+\begin{tcolorbox}[enhanced, colback=mLight, colframe=mLight, arc=0pt, boxrule=0pt,
+  borderline west={1.2mm}{0pt}{mOrange}, left=3mm, top=1mm, bottom=1mm]
+\raggedright\textbf{Research question:} \emph{When does frequency-domain modelling actually help vs.\ fail in lightweight multivariate forecasting?}
+\end{tcolorbox}
+\end{pbox}
+\end{column}
+\begin{column}{\halfw}
+\begin{pbox}[height=58mm]{2\quad How we tested}
+\begin{itemize}
+  \item One protocol: 8 datasets $\times$ 4 horizons $\times$ 3 seeds, lookback 336.
+\end{itemize}
+\vspace{1mm}
+\centering
+\begin{tikzpicture}[node distance=4mm]
+  \node[pstep] (a) {8 datasets\\4 horizons};
+  \node[pstep, right=of a] (b) {\nTrained{} trained\\+ 4 zero-shot};
+  \node[pstep, right=of b] (c) {3 seeds\\\nRuns{} runs};
+  \node[pstep, right=of c, fill=mDarkTeal, text=white] (d) {DM tests\\band split};
+  \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\end{tikzpicture}
+\raggedright
+\begin{itemize}
+  \item \nDMTests{} Diebold--Mariano tests (Holm-corrected).
+  \item Exact band split: $\text{MSE}=\textcolor{good}{\text{level}}+\textcolor[HTML]{EB6834}{\text{slow}}+\textcolor[HTML]{1BAF7A}{\text{daily}}+\textcolor[HTML]{C98500}{\text{fast}}$
+\end{itemize}
+\end{pbox}
+\end{column}
+\end{columns}
+\vspace{1.5mm}
+
+% ================================ 3 WHAT WE LEARNED (2 x 2 charts) ==============
+\begin{pbox}{3\quad What we learned}
+\begin{columns}[T,totalwidth=\linewidth]
+\begin{column}{0.395\linewidth}
+  \takeaway{L1 \;No clear winner: the best model beats the runner-up significantly in only \dmWinnerSig{} of \nCells{} cells.}
+  \includegraphics[width=\linewidth]{figures/fig_ties.pdf}
+  \capnote{Median: \dmTieMed{} models tie with the best. Red: a clear winner.}
+\end{column}
+\begin{column}{0.585\linewidth}
+  \takeaway{L4 \;Where the error lives: on drifting data most error is level + slow (ETTh2 \levslowShareEhTwo\%, ETTm2 \levslowShareEmTwo\%, Weather \levslowShareWeather\%).}
+  \includegraphics[width=\linewidth]{figures/fig_bands.pdf}
+  \capnote{CycleNet-Pro linear. A periodic prior only reaches the daily band.}
+\end{column}
+\end{columns}
+\vspace{4mm}
+\begin{columns}[T,totalwidth=\linewidth]
+\begin{column}{0.395\linewidth}
+  \takeaway{L3 \;A cycle helps only when the period is real; it hurts on ETTh2.}
+  \includegraphics[width=\linewidth]{figures/fig_cycle.pdf}
+  \capnote{Cycle term vs.\ Linear; bars: range over horizons. Electricity: weekly period wins in \dmElecFixedBetter/\dmElecCells{} cells.}
+\end{column}
+\begin{column}{0.585\linewidth}
+  \takeaway{L7 \;Pretrained is not automatically better: TimesFM-2.5 beats a trained Linear in only \fmTimesFMTwoFiveVsLinWins{} cells.}
+  \includegraphics[width=\linewidth]{figures/fig_foundation.pdf}
+  \capnote{Zero-shot foundation models, mean over horizons. Fourier decoupling improves TimesFM in \fdecTimesFMTwoFiveImproved{} cells.}
+\end{column}
+\end{columns}
+\end{pbox}
+\vspace{1.5mm}
+
+% ================================ 4 LESSONS | 5 RELATION =========================
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{\halfw}
+\begin{pbox}[height=47mm]{4\quad Lessons about method}
+\setlength{\tabcolsep}{1mm}
+\begin{tabular}{@{}cl@{}}
+\icon{1} & Ablate one design choice at a time, across architectures.\\[0.8mm]
+\icon{2} & Know which design dimension a comparison changes.\\[0.8mm]
+\icon{3} & Test an ingredient in the framework it was built for.\\[0.8mm]
+\icon{4} & Include classical baselines and calendar inputs.\\[0.8mm]
+\icon{5} & Measure where the error lies \emph{before} adding a component.
+\end{tabular}
+\end{pbox}
+\end{column}
+\begin{column}{\halfw}
+\begin{pbox}[height=47mm]{5\quad Relation to Seeking SOTA \& Moretti}
+\begin{itemize}
+  \item \textbf{Saqur et al.\ (2026):} benchmark gains are often illusory; simple baselines match deep models. Our DM ties confirm this.
+  \item \textbf{Moretti et al.\ (ICML 2026):} design choices, not architectures, drive results. Our ablations agree; the band split adds a mechanism.
+\end{itemize}
+\end{pbox}
+\end{column}
+\end{columns}
+\vspace{1.5mm}
+
+% ================================ FOOTER: TEAM MODELS SLOT · REFS ================
+\begin{tcolorbox}[enhanced, colback=mLight, arc=0pt, frame hidden, height=17mm, left=3mm, top=1.5mm,
+  borderline={0.5mm}{0pt}{mOrange, dashed}]
+{\bfseries Further team models} \;{\small\color{inkTwo}Results from our teammates' models, evaluated in the same harness, will be added here.}
+\end{tcolorbox}
+\vspace{1mm}
+{\tiny\color{inkTwo}
+R.~Saqur et al.\ (2026). Seeking SOTA: Time-series forecasting must adopt taxonomy-specific evaluation to dispel illusory gains. arXiv:2603.15506.\quad
+V.~Moretti et al.\ (2026). Position: Current benchmarking hinders real progress in deep learning for time series forecasting. ICML.\par}
+\end{frame}
+\end{document}
