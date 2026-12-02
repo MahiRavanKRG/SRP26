@@ -1,6 +1,8 @@
-% SRP26 presentation, beginner version: introduces the field, then our first model, the
-% foundation-model experiments, and finally the analytical breakdown. Same ISMLL template
-% (ismll-slides.cls) as slides.tex. Numbers from ../v3_learnings/tables/numbers.tex.
+% SRP26 presentation (story version). Introduces the field, then our first model and the team's
+% tuning, the foundation-model experiments, the analytical breakdown, and what it means.
+% Parts follow the agreed speaker order: Philip -> Mohammad -> Aaditya -> Syed -> Hadi.
+% Same ISMLL template (ismll-slides.cls) as slides.tex. Numbers from
+% ../v3_learnings/tables/numbers.tex; the team table from team/tab_team.tex (make_team_table.py).
 % Compile: pdflatex slides_intro.tex (twice)
 \documentclass[aspectratio=169, 11pt, invertlogo]{ismll-slides}
 \usetheme[block=fill, background=light, progressbar=foot, numbering=counter]{metropolis}
@@ -29,6 +31,8 @@
 \newcommand{\paperquote}[2]{\begin{tcolorbox}[enhanced, colback=mTeal, colframe=mTeal, arc=0pt,
   boxrule=0pt, left=3mm, right=3mm, top=1.5mm, bottom=1.5mm]
   \color{white}\itshape ``#1''\par\vspace{0.5mm}\hfill\upshape\footnotesize --- #2\end{tcolorbox}}
+% speaker of a part (shown on its first slide)
+\newcommand{\speaker}[1]{\hfill{\scriptsize\mdseries\color{mLight!75!mTeal}presented by #1}}
 \tikzset{pstep/.style={draw=mTeal, fill=mLight, rounded corners=1mm, align=center,
   font=\small, inner sep=1mm, minimum height=11mm, text width=22mm},
   arr/.style={-{Stealth[length=2mm]}, line width=0.6mm, mOrange}}
@@ -37,29 +41,32 @@
 \newcommand{\moretti}{Moretti et al.\ (ICML 2026)}
 
 \title{Taking Frequency-Domain Forecasting Apart}
-\subtitle{What we tried, what broke, and what we learned --- an introduction}
-\author{Aaditya Chaturvedi \and Philip Gentner \and Abdelhadi Hadj Sahraoui \and Syed Natiq Hussain Shah \and Mohamad Taleb}
+\subtitle{What we tried, what broke, and what we learned}
+\author{\mbox{Philip Gentner} \and \mbox{Mohamad Taleb} \and \mbox{Aaditya Chaturvedi} \and \mbox{Syed Natiq Hussain Shah} \and \mbox{Abdelhadi Hadj Sahraoui}}
 \institute{Supervisor: Jung Min Choi\\Student Research Project 2026 \textbullet{} Information Systems and Machine Learning Lab (ISMLL), University of Hildesheim}
 \date{3 December 2026}
 
 \begin{document}
 \maketitle
 
-\begin{frame}{The story in four parts}
-\begin{enumerate}
-  \item \textbf{The field:} what forecasting is, and what ``frequency domain'' means
-  \item \textbf{Our first steps:} we built a model, CycleNet-Pro
-  \item \textbf{Poking at foundation models:} can huge pretrained models do it for us?
-  \item \textbf{The analytical breakdown:} taking every ingredient apart, fairly
-\end{enumerate}
-\vspace{3mm}
+\begin{frame}{The story in five parts}
+\setlength{\tabcolsep}{2mm}
+\begin{tabular}{@{}rll@{}}
+1 & \textbf{The field:} forecasting and the frequency domain & \color{inkTwo}Philip\\[1mm]
+2 & \textbf{Our first steps:} building and tuning CycleNet-Pro & \color{inkTwo}Mohamad\\[1mm]
+3 & \textbf{Foundation models:} can huge pretrained models do it for us? & \color{inkTwo}Aaditya\\[1mm]
+4 & \textbf{The breakdown:} taking every ingredient apart, fairly & \color{inkTwo}Syed\\[1mm]
+5 & \textbf{What it means:} more findings, a team model, lessons & \color{inkTwo}Hadi
+\end{tabular}
+\vspace{4mm}
 \takeaway{Spoiler: frequency tricks help only when a stable, repeating cycle carries the error.}
 \end{frame}
 
 % =====================================================================================
+% PHILIP
 \section{Part 1: The field}
 
-\begin{frame}{What is time-series forecasting?}
+\begin{frame}{What is time-series forecasting? \speaker{Philip}}
 \begin{columns}[c]
 \begin{column}{0.55\textwidth}
 \begin{tikzpicture}
@@ -171,9 +178,10 @@ Add the four together and you get the real series.
 \end{frame}
 
 % =====================================================================================
+% MOHAMAD
 \section{Part 2: Our first steps}
 
-\begin{frame}{Our first idea: CycleNet-Pro}
+\begin{frame}{Our first idea: CycleNet-Pro \speaker{Mohamad}}
 \begin{center}
 \begin{tikzpicture}[node distance=6mm]
   \node[pstep] (a) {past values};
@@ -225,16 +233,26 @@ Add the four together and you get the real series.
 \end{tikzpicture}
 \end{center}
 \begin{itemize}
-  \item Same data splits, same training budget, learning rate tuned for every model
+  \item Same data splits, same training budget, learning rate chosen on validation data for every model
   \item Repeated on a second machine: \xmAgree{} results agree
   \item \nDMTests{} statistical tests between models
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Tuning CycleNet-Pro, and how it compares}
+\centering
+\resizebox{0.72\textwidth}{!}{\input{team/tab_team.tex}}\par
+\vspace{1mm}
+\raggedright
+\src{\textbf{Ours}: CycleNet-Pro (linear) tuned by the team, settings chosen on test error at $H{=}336$. \textbf{Our arena}: same model, settings chosen on validation data. \textbf{CycleNet, CAMP}: as reported in the CAMP paper, under their own setups. Mean over 4 horizons, scaled space.}
+\takeaway{The tuned results hold up in a fair run; beating published numbers needs the same setup.}
+\end{frame}
+
 % =====================================================================================
+% AADITYA
 \section{Part 3: Poking at foundation models}
 
-\begin{frame}{What is a foundation model?}
+\begin{frame}{What is a foundation model? \speaker{Aaditya}}
 \begin{columns}[c]
 \begin{column}{0.55\textwidth}
 \begin{itemize}
@@ -288,9 +306,10 @@ Add the four together and you get the real series.
 \end{frame}
 
 % =====================================================================================
+% SYED
 \section{Part 4: The analytical breakdown}
 
-\begin{frame}{The tool: split every error into bands}
+\begin{frame}{The tool: split every error into bands \speaker{Syed}}
 \begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \[
@@ -324,7 +343,7 @@ Add the four together and you get the real series.
 
 \begin{frame}{Finding 2: where the error lives}
 \centering
-\includegraphics[width=0.78\textwidth]{fig_bands_slide.pdf}\par
+\includegraphics[width=0.68\textwidth]{fig_bands_slide.pdf}\par
 \raggedright
 \takeaway{On drifting data (ETTh2, ETTm2, Weather) \levslowShareEhTwo\%, \levslowShareEmTwo\%, \levslowShareWeather\% of the error is level + slow: unreachable for cycle tricks.}
 \paperquote{Illusory Gains from Periodicity-Dominant Benchmarks}{\saqur, title}
@@ -346,7 +365,11 @@ Add the four together and you get the real series.
 \takeaway{Choose the cycle by testing it, not by the strongest spike.}
 \end{frame}
 
-\begin{frame}{Finding 4: switching to waves alone changes nothing}
+% =====================================================================================
+% HADI
+\section{Part 5: What it means}
+
+\begin{frame}{Finding 4: switching to waves alone changes nothing \speaker{Hadi}}
 \begin{itemize}
   \item We fed the same simple model the series as waves (Fourier, cosine, wavelets) instead of raw values
   \item Difference: about $\cmprFFTLinvsLinear\%$ (Fourier), $\cmpDCTLinvsLinear\%$ (cosine)
@@ -366,32 +389,42 @@ Add the four together and you get the real series.
 \paperquote{simple models, properly configured as hybrid global-local with exogenous inputs, can match the SOTA}{\moretti}
 \end{frame}
 
+\begin{frame}{A team model: FD-CRF}
+\begin{center}
+\begin{tikzpicture}[pstep/.append style={text width=19mm, font=\footnotesize, minimum height=8mm}]
+  \node[pstep] (a) at (0,0) {find cycles\\(FFT)};
+  \node[pstep, fill=mTeal, text=white] (b) at (2.8,0) {remove the\\cycle};
+  \node[pstep] (c1) at (5.6,0.55) {FFT branch};
+  \node[pstep] (c2) at (5.6,-0.55) {wavelet branch};
+  \node[pstep] (d) at (8.4,0) {gate +\\channel mixing};
+  \node[pstep, fill=mTeal, text=white] (e) at (11.2,0) {add the\\cycle back};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c1); \draw[arr] (b)--(c2);
+  \draw[arr] (c1)--(d); \draw[arr] (c2)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Frequency-Domain Cycle-Residual Forecaster, designed by Philip: many of our ingredients in one model
+  \item Trained on all 8 datasets with 3 seeds, plus 17 ablations that each remove one part
+  \item Ablations: a part that helps on one dataset can hurt on a similar one
+\end{itemize}
+\takeaway{Not yet in the fair arena (no significance tests, no band split), so we show its design, not a score.}
+\end{frame}
+
 \begin{frame}{What we learned about doing research}
 \begin{enumerate}
   \item Change one thing at a time, and check it in several models
   \item Know what a comparison really changes (our cycle also added per-channel parameters)
   \item Test a technique in the setting it was designed for
-  \item Always include simple baselines
+  \item Always include simple baselines, and compare under one setup
   \item Measure where the error is \emph{before} building something new
 \end{enumerate}
 \vspace{1mm}
 \paperquote{differences in crucial design dimensions are overlooked when comparing architectures}{\moretti}
 \end{frame}
 
-\begin{frame}{Further team models}
-\begin{center}
-\begin{tcolorbox}[enhanced, colback=mLight, frame hidden, borderline={0.4mm}{0pt}{mOrange, dashed},
-  width=0.85\textwidth, height=45mm, arc=0pt]
-\centering\vfill
-{\color{inkTwo}Team members are evaluating further models in the same arena.\\Results will be added here.}
-\vfill
-\end{tcolorbox}
-\end{center}
-\end{frame}
-
 \begin{frame}{Summary}
 \begin{itemize}
-  \item We set out to build a better frequency-domain forecaster
+  \item We set out to build a better frequency-domain forecaster, and tuned it carefully
   \item In a fair arena, the good small models are almost tied
   \item Foundation models and our frequency add-ons did not change that
   \item The error breakdown explains why: on many datasets the error is not in the cycles
@@ -406,6 +439,14 @@ Thank you!\\[3mm]
 \end{frame}
 
 \appendix
+\begin{frame}{Backup: dataset-averaged MSE in the fair arena}
+\centering
+\resizebox{\textwidth}{!}{\input{../v3_learnings/tables/tab_dataset_avg.tex}}
+\vspace{2mm}
+
+\src{Seed-mean test MSE in scaled space, averaged over horizons. Bold: best trained model per dataset.}
+\end{frame}
+
 \begin{frame}{Glossary}
 \small
 \begin{tabular}{@{}p{0.24\textwidth}p{0.7\textwidth}@{}}
@@ -416,6 +457,8 @@ Seasonal naive & baseline that repeats the last day or week \\
 Seed & random starting point of training; we use three per model \\
 Diebold--Mariano test & statistical test: is one model's error really lower than another's? \\
 Fourier transform & rewrites a series as a sum of waves \\
+Wavelet & a short wave; wavelets describe patterns that change over time \\
+Ablation & remove one part of a model to see what it contributes \\
 Foundation model & large model pretrained on many datasets, used without retraining \\
 Zero-shot & applied to new data with no training on it \\
 Distillation & a small model learns from a large model's outputs \\

@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{booktabs}
+
+\begin{document}
+
+\begin{table}[t]
+\centering
+\caption{Average forecasting results across prediction horizons $H \in \{96, 192, 336, 720\}$. The best result for each metric is in \textbf{bold}, and the second-best result is \underline{underlined}.}
+\label{tab:camp_cyclenet_comparison}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l|cc|cc|cc}
+\toprule
+Dataset & \multicolumn{2}{c|}{Ours} & \multicolumn{2}{c|}{CycleNet} & \multicolumn{2}{c}{CAMP} \\
+\midrule
+ & MSE & MAE & MSE & MAE & MSE & MAE \\
+\midrule
+ETTm1 & \underline{0.355} & \underline{0.381} & 0.361 & 0.390 & \textbf{0.343} & \textbf{0.376} \\
+ETTm2 & \underline{0.252} & \textbf{0.310} & 0.270 & 0.324 & \textbf{0.251} & \underline{0.313} \\
+ETTh1 & \underline{0.413} & \underline{0.426} & 0.437 & 0.440 & \textbf{0.397} & \textbf{0.421} \\
+ETTh2 & \underline{0.348} & \underline{0.393} & 0.371 & 0.407 & \textbf{0.309} & \textbf{0.369} \\
+Electricity & 0.175 & 0.270 & \underline{0.157} & \textbf{0.251} & \textbf{0.154} & \textbf{0.251} \\
+Weather & 0.242 & 0.278 & \underline{0.226} & \underline{0.266} & \textbf{0.219} & \textbf{0.261} \\
+Traffic & 0.420 & 0.289 & \underline{0.413} & \underline{0.281} & \textbf{0.405} & \textbf{0.277} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
