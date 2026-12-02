@@ -152,6 +152,12 @@ def main():
     macros["medSeedCV"] = f"{cv.median() * 100:.2f}"
     macros["nUnstable"] = str(int((cv > 0.05).sum()))
     macros["nSeedCells"] = str(int(len(cv)))
+    # how often a single-seed leaderboard names a different best model than the 3-seed mean
+    best3 = P[trained].idxmin(axis=1)
+    rt = r[r.model.isin(trained)]
+    flips = [int((rt[rt.seed == sd].pivot_table(index=["dataset", "pred_len"], columns="model", values="mse")
+                  .idxmin(axis=1) != best3).sum()) for sd in sorted(rt.seed.unique())]
+    macros["singleSeedFlipMin"], macros["singleSeedFlipMax"] = str(min(flips)), str(max(flips))
 
     # ---------------- Paired comparisons -----------------------------------
     noetth1 = P.index.get_level_values(0) != "ETTh1"
