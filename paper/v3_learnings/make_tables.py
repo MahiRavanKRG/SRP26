@@ -91,6 +91,7 @@ def main():
     macros["nRuns"] = str(len(r))
     macros["nModels"] = str(len(P.columns))
     macros["nTrained"] = str(len(trained))
+    macros["nTrainedRuns"] = str(int(r.model.isin(trained).sum()))
 
     # ---------------- Table: full MSE (appendix) -------------------------
     cols = MAIN_MODELS
@@ -144,6 +145,9 @@ def main():
     macros["winsCycMLPCI"] = str(wc.get("cyclenet_pro_mlp_ci", 0))
     macros["winsTF"] = str(sum(wc.get(m, 0) for m in wc.index if m.startswith("tf_")))
     macros["nDistinctWinners"] = str(len(wc))
+    macros["winsCycLinCI"] = str(wc.get("cyclenet_pro_linear_ci", 0))
+    macros["winsDCT"] = str(wc.get("tf_dct", 0))
+    macros["winsrFFT"] = str(wc.get("tf_rfft", 0))
     cv = (s[s.n == 3].mse_std / s[s.n == 3].mse_mean)
     macros["medSeedCV"] = f"{cv.median() * 100:.2f}"
     macros["nUnstable"] = str(int((cv > 0.05).sum()))
@@ -243,6 +247,8 @@ def main():
     macros["dmTieMax"] = str(int(tie_sizes.max()))
     macros["dmTieOne"] = str(int((tie_sizes == 1).sum()))
     macros["nDMTests"] = str(len(dm))
+    macros["nDMBartlett"] = str(int((dm.var_kernel == "bartlett").sum()))  # rectangular LRV not positive
+    macros["nDMIdentical"] = str(int((dm.var_kernel == "none").sum()))  # identical forecasts, p = 1
 
     fam = ["linear", "dlinear", "tf_rfft", "tf_dct", "tf_dwt_haar", "tf_dwt_db4"]
     spread = (P[fam].max(axis=1) / P[fam].min(axis=1) - 1) * 100
