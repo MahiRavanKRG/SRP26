@@ -21,13 +21,12 @@ Research codebase and companion paper investigating **"When does frequency-domai
 ├── fresh_experiments/         # Standardized L=336 benchmark scripts & saved model checkpoints (Git LFS)
 │   └── checkpoints/           # Trained PyTorch Lightning (.ckpt) and LoRA (.safetensors) checkpoints
 ├── bigmama_deployment/        # Portable Slurm job generator, SSH/SFTP sync & cluster runner (.env configured)
-├── cluster/                   # Cluster experiment runners and cluster configuration docs
-├── scripts/                   # Sweep & multi-seed orchestration scripts
 ├── results/                   # Empirical benchmark CSV/JSON outputs and failure diagnostics
 ├── paper/                     # LaTeX manuscript (main.tex, figures/, bibliography)
 ├── papers/                    # Reference literature PDFs (CycleNet, DLinear, PatchTST, TimesFM, Chronos, etc.)
 ├── docs/                      # Binding experimental protocol & standardization specification
-├── octpresentation/           # Interim project presentation slides and plots
+├── _archive/                  # Historical code, results and drafts (v1 cluster runner, scripts, Oct slides, CycleNet draft); never cited
+├── _shared/                   # Binding rules for agents (framing, protocol, diagnostics, environment); entry point is AGENTS.md
 ├── data_sets/                 # Dataset download helper (`download_data.py`); raw CSV/TXT datasets are gitignored
 ├── tests/                     # Pytest verification suite (`uv run pytest`)
 ├── .env.example               # Template for cluster SSH & cache configuration (copy to .env locally)
@@ -95,8 +94,8 @@ uv run pytest -v
 ### 5. Run Benchmarks & Experiments
 
 ```bash
-# Multi-horizon CycleNet-Pro evaluation
-uv run python experiment_cyclenet.py --dataset ETTh1 --horizon 96
+# One v2 run (job lists and all stages: srp26/bench/CONTEXT.md)
+uv run python -m srp26.bench.run --set local --phase final --dataset ETTh1 --horizon 96 --model linear --seed 2024
 
 # Spectral Fourier + Foundation model suite (Chronos / TimesFM / TTM / CycleNet)
 uv run python fresh_experiments/benchmark_fourier_foundation_suite.py --datasets ETTh1.csv weather.csv traffic.csv
@@ -105,11 +104,10 @@ uv run python fresh_experiments/benchmark_fourier_foundation_suite.py --datasets
 ### 6. Build the Paper
 
 ```bash
-cd paper
-pdflatex -interaction=nonstopmode main.tex
-bibtex main
-pdflatex -interaction=nonstopmode main.tex
-pdflatex -interaction=nonstopmode main.tex
+# Current paper: the v3 findings study (see paper/v3_learnings/CONTEXT.md)
+PYTHONPATH=. uv run python paper/v3_learnings/make_tables.py --v2 results/v2
+cd paper/v3_learnings
+latexmk -pdf main_learnings.tex
 ```
 
 ---
