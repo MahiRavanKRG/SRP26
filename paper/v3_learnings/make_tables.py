@@ -33,8 +33,12 @@ MODEL_NAME = {
     "cyclenet_pro_sor": "Cyc-SOR", "cyclenet_pro_sor_ci": "Cyc-SOR-CI", "cyclenet_pro_cnn": "Cyc-CNN",
     "cyclenet_pro_cnn_ci": "Cyc-CNN-CI", "patchtst": "PatchTST",
     "timesfm": "TimesFM-2.5", "chronos_bolt": "Chronos-Bolt", "chronos_t5": "Chronos-T5", "ttm": "TTM-R1",
-    "fourier_base": "Fourier top-3",
+    "fourier_base": "Fourier top-3", "ttm_r2": "TTM-R2", "trend_fourier_base": "Trend+Fourier",
+    "chronos_bolt_lora": "Chronos-Bolt LoRA", "chronos_bolt_lora_fourier": "Chronos-Bolt LoRA + F",
+    "chronos_t5_lora": "Chronos-T5 LoRA", "chronos_t5_lora_fourier": "Chronos-T5 LoRA + F",
+    "ttm_ft": "TTM-R1 FT", "ttm_r2_ft": "TTM-R2 FT",
 }
+EXTRA_MODELS = ["fourier_attn", "fourier_patch_attn", "ftq_net", "tqnet", "freq_dlinear", "wavelet_dlinear", "freq_mlp"]
 MAIN_MODELS = ["seasonal_naive", "linear", "dlinear", "tf_rfft", "tf_dct", "tf_dwt_haar", "tf_stft",
                "cyclenet_fixed", "cyclenet_pro_linear_ci", "cyclenet_pro_mlp_ci", "cyclenet_pro_sor_ci",
                "cyclenet_pro_cnn_ci", "patchtst"]
@@ -71,6 +75,83 @@ def bold_best(row_vals, nd=3, second=True):
 def write(path: Path, text: str):
     path.write_text(text, encoding="utf-8")
     print("wrote", path)
+
+
+def stage3(v2: Path, out: Path, macros: dict) -> None:
+    """Stride-1 zero-shot and fine-tuned foundation models vs trained models (dm_tests_foundation.csv).
+
+    Every row of the CSV is one DM test on the full set of stride-1 test windows of one cell
+    (seed means). Holm's correction is applied per comparison family = (kind, model A) over cells,
+    as for the paired comparisons of the trained models.
+    """
+    root = v2 / "bigmama"
+    dm = pd.read_csv(root / "dm_tests_foundation.csv")
+    dm["p_holm"] = np.nan
+    for _, g in dm.groupby(["kind", "A"]):
+        dm.loc[g.index, "p_holm"] = holm(g.p_value).values
+    sig = dm.p_holm < 0.05
+    dm["better"], dm["worse"] = sig & (dm.mse_A < dm.mse_B), sig & (dm.mse_A > dm.mse_B)
+    dm["rel"] = (dm.mse_A / dm.mse_B - 1) * 100
+    macros["nDMTestsFM"] = str(len(dm))
+
+    def stats_for(kind, a):
+        g = dm[(dm.kind == kind) & (dm.A == a)]
+        return g, (f"{g.rel.median():+.1f}" if len(g) else "--")
+
+    zs = ["timesfm", "chronos_bolt", "chronos_t5", "ttm", "ttm_r2"]
+    ft = ["chronos_bolt_lora", "chronos_bolt_lora_fourier", "chronos_t5_lora", "chronos_t5_lora_fourier", "ttm_ft", "ttm_r2_ft"]
+    lines = [r"\begin{tabular}{lccccccccc}", r"\toprule",
+             r"& & \multicolumn{3}{c}{vs.\ Linear} & \multicolumn{2}{c}{vs.\ best trained} & \multicolumn{3}{c}{vs.\ own zero-shot} \\",
+             r"\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}",
+             r"Model & cells & med.\,$\Delta$\% & better & worse & med.\,$\Delta$\% & worse & med.\,$\Delta$\% & better & worse \\"]
+    for title, models, tag in [("Zero-shot", zs, "fm"), ("Fine-tuned", ft, "ft")]:
+        lines += [r"\midrule", r"\multicolumn{10}{l}{\emph{" + title + r"}} \\"]
+        for m in models:
+            a = f"{tag}:{m}"
+            gl, ml = stats_for("fm_vs_linear", a)
+            gb, mb = stats_for("fm_vs_best", a)
+            gz, mz = stats_for("finetune_vs_zeroshot", a)
+            if not len(gl):
+                continue
+            zcells = [mz, str(int(gz.better.sum())), str(int(gz.worse.sum()))] if tag == "ft" else ["--"] * 3
+            lines.append(f"{MODEL_NAME.get(m, m)} & {len(gl)} & {ml} & {int(gl.better.sum())} & {int(gl.worse.sum())} & "
+                         f"{mb} & {int(gb.worse.sum())} & " + " & ".join(zcells) + r" \\")
+            key = "sOne" + MODEL_NAME.get(m, m).replace("-", "").replace(".", "").replace(" ", "").replace("+", "F")
+            macros[key + "Cells"] = str(len(gl))
+            macros[key + "LinMed"] = ml
+            macros[key + "LinWins"] = f"{int((gl.rel < 0).sum())}/{len(gl)}"
+            macros[key + "LinBetter"] = str(int(gl.better.sum()))
+            macros[key + "LinWorse"] = str(int(gl.worse.sum()))
+            macros[key + "BestWins"] = f"{int((gb.rel < 0).sum())}/{len(gb)}"
+            macros[key + "BestWorse"] = str(int(gb.worse.sum()))
+            if tag == "ft" and len(gz):
+                macros[key + "ZsMed"] = mz
+                macros[key + "ZsImproved"] = f"{int((gz.rel < 0).sum())}/{len(gz)}"
+                macros[key + "ZsBetter"] = str(int(gz.better.sum()))
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    write(out / "tab_stage3.tex", "\n".join(lines))
+
+    # decoupling on stride-1 windows
+    dec = dm[dm.kind == "decouple_vs_raw"].copy()
+    dec["variant"] = np.where(dec.A.str.endswith("_trendfourier"), "trend", "fourier")
+    for v, g in dec.groupby("variant"):
+        macros[f"sOneDec{v.capitalize()}Improved"] = f"{int((g.rel < 0).sum())}/{len(g)}"
+        macros[f"sOneDec{v.capitalize()}Better"] = str(int(g.better.sum()))
+        macros[f"sOneDec{v.capitalize()}Worse"] = str(int(g.worse.sum()))
+
+    # coverage of the stopped stage-3 runs
+    repo = Path(__file__).resolve().parents[2]
+    planned_lr = sum(1 for _ in open(repo / "configs/v2/jobs_lrsel_extra.jsonl"))
+    planned_fin = sum(1 for _ in open(repo / "configs/v2/jobs_final_extra.jsonl"))
+    done_lr = sum(len(list((root / "lrsel").glob(f"*/*/{m}/*.json"))) for m in EXTRA_MODELS)
+    done_fin = sum(len(list((root / "final").glob(f"*/*/{m}/*.json"))) for m in EXTRA_MODELS)
+    macros["extraLrDone"], macros["extraLrPlanned"] = str(done_lr), str(planned_lr)
+    macros["extraFinalDone"], macros["extraFinalPlanned"] = str(done_fin), str(planned_fin)
+    macros["nExtraModels"] = str(len(EXTRA_MODELS))
+    ft_runs = sum(len(list((root / "finetune").glob(f"*/*/{m}/s*.json"))) for m in ft)
+    macros["ftRunsDone"] = str(ft_runs)
+    s1 = pd.read_csv(root / "foundation_s1_runs.csv")
+    macros["sOneRuns"] = str(len(s1))
 
 
 def main():
@@ -340,12 +421,12 @@ def main():
     fm = f.groupby(["dataset", "pred_len", "model"]).mse.mean().unstack("model")
     tr_cols = [c for c in fm.columns if c in set(f[f.kind == "trained"].model) and c not in ("repeat_last", "seasonal_naive")]
     fm["best_trained"] = fm[tr_cols].min(axis=1)
-    fcols = ["seasonal_naive", "fourier_base", "chronos_t5", "chronos_bolt", "timesfm", "linear", "cyclenet_pro_linear_ci", "patchtst", "best_trained"]
+    fcols = ["seasonal_naive", "fourier_base", "chronos_t5", "chronos_bolt", "ttm_r2", "timesfm", "linear", "cyclenet_pro_linear_ci", "patchtst", "best_trained"]
     names = dict(MODEL_NAME, best_trained="Best trained$^\\dagger$")
     fd = fm[fcols].groupby(level=0).mean().loc[DS_ORDER]
     lines = [r"\begin{tabular}{l" + "c" * len(fcols) + "}", r"\toprule",
-             r"& \multicolumn{5}{c}{Untrained / zero-shot} & \multicolumn{4}{c}{Trained on the target dataset} \\",
-             r"\cmidrule(lr){2-6}\cmidrule(lr){7-10}",
+             r"& \multicolumn{6}{c}{Untrained / zero-shot} & \multicolumn{4}{c}{Trained on the target dataset} \\",
+             r"\cmidrule(lr){2-7}\cmidrule(lr){8-11}",
              "Dataset & " + " & ".join(names[c] for c in fcols) + r" \\", r"\midrule"]
     for d in DS_ORDER:
         cells = bold_best({c: fd.loc[d, c] for c in fcols[:-1]})
@@ -364,16 +445,29 @@ def main():
     macros["ttmVsLinWins"] = f"{int((fm['ttm'] < fm['linear']).sum())}/{int(fm['ttm'].notna().sum())}"
 
     # Fourier decoupling
-    lines = [r"\begin{tabular}{lcccc}", r"\toprule",
-             r"Dataset & TimesFM-2.5 & Chronos-Bolt & Chronos-T5 & TTM-R1 ($H{=}96$) \\", r"\midrule"]
-    fdec = {}
-    for c in ["timesfm", "chronos_bolt", "chronos_t5", "ttm"]:
+    dec_models = ["timesfm", "chronos_bolt", "chronos_t5", "ttm", "ttm_r2"]
+    lines = [r"\begin{tabular}{lccccc}", r"\toprule",
+             r"Dataset & TimesFM-2.5 & Chronos-Bolt & Chronos-T5 & TTM-R1 ($H{=}96$) & TTM-R2 \\"]
+    fdec, tdec = {}, {}
+    for c in dec_models:
         fdec[c] = ((fm[c + "_fourier"] / fm[c] - 1) * 100)
-    for d in DS_ORDER:
-        lines.append(DS_NAME[d] + " & " + " & ".join(pct(fdec[c].loc[d].mean(), 0) for c in ["timesfm", "chronos_bolt", "chronos_t5", "ttm"]) + r" \\")
-    lines.append(r"\midrule")
-    lines.append("cells improved & " + " & ".join(f"{int((fdec[c] < 0).sum())}/{int(fdec[c].notna().sum())}" for c in ["timesfm", "chronos_bolt", "chronos_t5", "ttm"]) + r" \\")
+        tdec[c] = ((fm[c + "_trendfourier"] / fm[c] - 1) * 100)
+    for title, dec in [("Top-3 Fourier base", fdec), ("Line + top-3 Fourier base", tdec)]:
+        lines += [r"\midrule", r"\multicolumn{6}{l}{\emph{" + title + r"}} \\"]
+        for d in DS_ORDER:
+            lines.append(DS_NAME[d] + " & " + " & ".join(pct(dec[c].loc[d].mean(), 0) for c in dec_models) + r" \\")
+        lines.append("cells improved & " + " & ".join(f"{int((dec[c] < 0).sum())}/{int(dec[c].notna().sum())}" for c in dec_models) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
+    for c in dec_models:
+        key = MODEL_NAME[c].replace("-", "").replace(".", "")
+        macros["tdec" + key + "Improved"] = f"{int((tdec[c] < 0).sum())}/{int(tdec[c].notna().sum())}"
+        macros["tdec" + key + "Med"] = f"{tdec[c].median():+.0f}"
+    macros["fdecTTMRTwoImproved"] = f"{int((fdec['ttm_r2'] < 0).sum())}/{int(fdec['ttm_r2'].notna().sum())}"
+    tb2 = fm["trend_fourier_base"] / fm["seasonal_naive"] - 1
+    macros["trendBaseWorseThanSnaive"] = f"{int((tb2 > 0).sum())}/{int(tb2.notna().sum())}"
+    dl = fm["ttm_r2"] / fm["linear"] - 1
+    macros["fmTTMRTwoVsLinWins"] = f"{(dl < 0).sum()}/{dl.notna().sum()}"
+    macros["fmTTMRTwoVsLinMed"] = f"{dl.median() * 100:+.1f}"
     write(out / "tab_fourier_decoupling.tex", "\n".join(lines))
     for c in ["timesfm", "chronos_bolt", "chronos_t5"]:
         key = MODEL_NAME[c].replace("-", "").replace(".", "")
@@ -384,6 +478,15 @@ def main():
 
     # ---------------- DSOF-SD ---------------------------------------------
     dd = pd.read_csv(v2 / "bigmama/dsof_runs_agg.csv")
+    # Only datasets where every config has all 4 horizons x 3 seeds (stage-3 runs were stopped early).
+    cnt = dd[dd.kind == "metrics"].groupby(["dataset", "config"]).seed.size().unstack("config")
+    complete = [d for d in DS_ORDER if d in cnt.index and cnt.loc[d].notna().all() and (cnt.loc[d] == 12).all()]
+    partial = [d for d in DS_ORDER if d in cnt.index and d not in complete]
+    dd = dd[dd.dataset.isin(complete)]
+    macros["dsofDatasets"] = ", ".join(DS_NAME[d] for d in complete)
+    macros["dsofNDatasets"] = str(len(complete))
+    macros["dsofPartial"] = ", ".join(DS_NAME[d] for d in partial) or "none"
+    macros["dsofNCells"] = str(4 * len(complete))
     fin = dd[dd.kind == "metrics"].groupby(["dataset", "pred_len", "config"]).mse.mean().unstack("config")
     warm = dd[dd.kind == "metrics_warm"].groupby(["dataset", "pred_len", "config"]).mse.mean().unstack("config")
     teach = dd[dd.kind == "metrics_teacher"].groupby(["dataset", "pred_len"]).mse.mean()
@@ -391,20 +494,24 @@ def main():
              r"& & Teacher & \multicolumn{2}{c}{Linear student} & \multicolumn{4}{c}{SOR student} \\",
              r"\cmidrule(lr){4-5}\cmidrule(lr){6-9}",
              r"Data & $H$ & TimesFM & control & hard & warm & control & hard & soft \\", r"\midrule"]
-    for d in ["ETTh1", "ETTh2"]:
+    for d in complete:
         for i, h in enumerate([96, 192, 336, 720]):
             row = [teach.loc[(d, h)], fin.loc[(d, h), "linear_control"], fin.loc[(d, h), "linear_hard"],
                    warm.loc[(d, h), "sor_control"], fin.loc[(d, h), "sor_control"], fin.loc[(d, h), "sor_hard"],
                    fin.loc[(d, h), "sor_soft"]]
             cells = bold_best(dict(enumerate(row)))
-            lines.append((d if i == 0 else "") + f" & {h} & " + " & ".join(cells) + r" \\")
-        lines.append(r"\midrule" if d == "ETTh1" else r"\bottomrule")
+            lines.append((DS_NAME[d] if i == 0 else "") + f" & {h} & " + " & ".join(cells) + r" \\")
+        lines.append(r"\midrule" if d != complete[-1] else r"\bottomrule")
     lines.append(r"\end{tabular}")
     write(out / "tab_dsof.tex", "\n".join(lines))
     for st, g in [("sor", "hard"), ("sor", "soft"), ("linear", "hard"), ("sor", "benefit"), ("sor", "consensus"), ("cnn", "benefit")]:
         rel = (fin[f"{st}_{g}"] / fin[f"{st}_control"] - 1) * 100
         macros[f"dsof{st.upper()}{g}Med"] = f"{rel.median():+.1f}"
         macros[f"dsof{st.upper()}{g}Wins"] = f"{int((rel < 0).sum())}/{len(rel)}"
+    rel = (fin["sor_hard"] / fin["sor_control"] - 1) * 100
+    ett_h = rel[rel.index.get_level_values(0).isin(["ETTh1", "ETTh2"])]
+    macros["dsofSORhardMedETTh"] = f"{ett_h.median():+.1f}"
+    macros["dsofSORhardMedRest"] = f"{rel.drop(ett_h.index).median():+.1f}"
     rel = (fin["sor_control"] / warm["sor_control"] - 1) * 100
     macros["sorControlVsWarmMed"] = f"{rel.median():+.1f}"
     rel = (fin["sor_hard"] / fin["linear_control"] - 1) * 100
@@ -412,6 +519,14 @@ def main():
     zg = dd[dd.kind == "metrics"].groupby("config").all_gates_zero.mean()
     macros["benefitAllZeroPct"] = f"{zg['sor_benefit'] * 100:.0f}"
     macros["consensusAllZeroPct"] = f"{zg['sor_consensus'] * 100:.0f}"
+    students = pd.concat([fin[["linear_control", "linear_hard", "sor_control", "sor_hard", "sor_soft"]],
+                          warm[["sor_control"]].rename(columns={"sor_control": "sor_warm"})], axis=1)
+    tb = (teach.reindex(students.index) / students.min(axis=1) - 1)
+    macros["dsofTeacherBestCells"] = f"{int((tb < 0).sum())}/{len(tb)}"
+    macros["dsofTeacherBestWhere"] = ", ".join(f"{DS_NAME[d]} $H{{=}}{h}$" for d, h in tb[tb < 0].index) or "none"
+
+    # ---------------- Stage 3: stride-1 zero-shot and fine-tuned foundation models ----
+    stage3(v2, out, macros)
 
     # ---------------- Cross-machine ----------------------------------------
     c = pd.read_csv(v2 / "compare_local_vs_bigmama.csv")

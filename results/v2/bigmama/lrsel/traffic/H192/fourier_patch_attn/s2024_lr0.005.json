@@ -1,0 +1,69 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "traffic",
+ "pred_len": 192,
+ "seq_len": 336,
+ "model": "fourier_patch_attn",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.005,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "fresh_experiments/models.py:TwoStageFourierPatchAttentionNet"
+ },
+ "params": 28995942,
+ "split": {
+  "train_end": 12280,
+  "val_end": 14035,
+  "test_end": 17544,
+  "n_train": 11753,
+  "n_val": 1564,
+  "n_test": 3318
+ },
+ "dataset_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+ "epochs_run": 14,
+ "best_epoch": 9,
+ "train_time_sec": 14439.8,
+ "val_mse": 0.35800667368334993,
+ "val_curve": [
+  0.376973,
+  0.378062,
+  0.375429,
+  0.372117,
+  0.367982,
+  0.367624,
+  0.362396,
+  0.364113,
+  0.358007,
+  0.366734,
+  0.358708,
+  0.36553,
+  0.360539,
+  0.359089
+ ],
+ "window_hours": 192.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 14439.82,
+ "provenance": {
+  "commit": "d5909ed50fc751914bd924d0467f235b630b9b22",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-12-03T10:53:59+00:00"
+}

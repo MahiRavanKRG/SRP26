@@ -1,0 +1,68 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "ETTm1",
+ "pred_len": 96,
+ "seq_len": 336,
+ "model": "freq_mlp",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.0005,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "models/baselines.py:FreqMLP",
+  "revin": "parameter-free wrapper (v2 protocol; Sept source had none)",
+  "model_notes": "FreqMLP contains no frequency transform (time-domain shared MLP)"
+ },
+ "params": 55520,
+ "split": {
+  "train_end": 34560,
+  "val_end": 46080,
+  "test_end": 57600,
+  "n_train": 34129,
+  "n_val": 11425,
+  "n_test": 11425
+ },
+ "dataset_sha256": "6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e",
+ "epochs_run": 11,
+ "best_epoch": 6,
+ "train_time_sec": 47.41,
+ "val_mse": 0.37217659009875825,
+ "val_curve": [
+  0.389419,
+  0.385187,
+  0.392791,
+  0.382405,
+  0.382027,
+  0.372177,
+  0.379685,
+  0.376994,
+  0.382501,
+  0.381925,
+  0.380125
+ ],
+ "window_hours": 24.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 47.41,
+ "provenance": {
+  "commit": "2bbb3a924e148cdd9d6200105be340a36cb1e186",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-27T05:15:18+00:00"
+}

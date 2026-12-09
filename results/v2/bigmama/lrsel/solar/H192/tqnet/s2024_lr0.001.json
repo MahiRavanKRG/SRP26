@@ -1,0 +1,64 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "solar",
+ "pred_len": 192,
+ "seq_len": 336,
+ "model": "tqnet",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.001,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "fresh_experiments/models.py:GenuineTQNet",
+  "period_w": 144
+ },
+ "params": 110033,
+ "split": {
+  "train_end": 36792,
+  "val_end": 42048,
+  "test_end": 52560,
+  "n_train": 36265,
+  "n_val": 5065,
+  "n_test": 10321
+ },
+ "dataset_sha256": "230327ef72d2abb387939d4a35d6fd34f1066071bc7c40ce7ecf5531a0122ac2",
+ "epochs_run": 8,
+ "best_epoch": 3,
+ "train_time_sec": 17326.92,
+ "val_mse": 0.1666378090689325,
+ "val_curve": [
+  0.173003,
+  0.173649,
+  0.166638,
+  0.177712,
+  0.168879,
+  0.17331,
+  0.171423,
+  0.170367
+ ],
+ "window_hours": 32.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 17326.92,
+ "provenance": {
+  "commit": "2bbb3a924e148cdd9d6200105be340a36cb1e186",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-29T04:39:17+00:00"
+}

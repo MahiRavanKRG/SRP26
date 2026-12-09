@@ -167,8 +167,31 @@ def foundation_s1_runs(set_label: str) -> pd.DataFrame:
     return df
 
 
+def dsof_runs(set_label: str) -> pd.DataFrame:
+    """DSOF-SD results (``dsof/``): three rows per run (distilled student, warm student, teacher)."""
+    rows = []
+    for p in sorted((RESULTS / set_label / "dsof").rglob("s*.json")):
+        r = json.loads(p.read_text())
+        base = {"dataset": r["dataset"], "pred_len": r["pred_len"], "config": r["model"], "student": r["student"],
+                "gate": r["gate"], "seed": r["seed"]}
+        for kind in ("metrics", "metrics_warm", "metrics_teacher"):
+            m = r.get(kind) or {}
+            rows.append({**base, "kind": kind, "all_gates_zero": r["all_gates_zero"],
+                         "gates": json.dumps(r["gates"]), "params": r["params"],
+                         **{c: m.get(c) for c in ("mse", "mae", "skill_mse", "level_mse", "slow_mse", "daily_mse",
+                                                   "fast_mse", "slow_fvu", "daily_fvu", "fast_fvu")}})
+    if not rows:
+        raise SystemExit(f"No DSOF results under {RESULTS / set_label / 'dsof'}")
+    df = pd.DataFrame(rows).sort_values(["dataset", "pred_len", "config", "seed", "kind"])
+    out = RESULTS / set_label / "dsof_runs_agg.csv"
+    df.to_csv(out, index=False)
+    print(f"{len(df)} rows -> {out.relative_to(REPO_ROOT)}")
+    return df
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
+    p.add_argument("--dsof", metavar="SET", help="Aggregate DSOF-SD results -> dsof_runs_agg.csv.")
     p.add_argument("--set")
     p.add_argument("--compare", nargs=2)
     p.add_argument("--foundation-compare", metavar="SET",
@@ -176,7 +199,9 @@ def main() -> None:
     p.add_argument("--trained-set", help="Set holding the trained final runs (default: same as --foundation-compare).")
     p.add_argument("--foundation-s1", metavar="SET", help="Aggregate stride-1 foundation results (stage 3).")
     a = p.parse_args()
-    if a.foundation_s1:
+    if a.dsof:
+        dsof_runs(a.dsof)
+    elif a.foundation_s1:
         foundation_s1_runs(a.foundation_s1)
     elif a.foundation_compare:
         foundation_compare(a.foundation_compare, a.trained_set)

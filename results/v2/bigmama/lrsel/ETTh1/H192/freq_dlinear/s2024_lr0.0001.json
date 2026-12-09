@@ -1,0 +1,72 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "ETTh1",
+ "pred_len": 192,
+ "seq_len": 336,
+ "model": "freq_dlinear",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.0001,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "models/baselines.py:FreqEnhancedDLinear",
+  "revin": "parameter-free wrapper (v2 protocol; Sept source had none)"
+ },
+ "params": 1136717,
+ "split": {
+  "train_end": 8640,
+  "val_end": 11520,
+  "test_end": 14400,
+  "n_train": 8113,
+  "n_val": 2689,
+  "n_test": 2689
+ },
+ "dataset_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+ "epochs_run": 16,
+ "best_epoch": 11,
+ "train_time_sec": 60.36,
+ "val_mse": 0.9919449445424859,
+ "val_curve": [
+  1.119186,
+  1.05911,
+  1.037185,
+  1.020878,
+  1.013366,
+  1.008251,
+  1.006439,
+  1.003711,
+  1.003714,
+  1.001466,
+  0.991945,
+  0.992323,
+  0.998635,
+  0.993094,
+  0.995028,
+  0.993816
+ ],
+ "window_hours": 192.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 60.36,
+ "provenance": {
+  "commit": "ffacda7b1dabc582c7cd72eab7e5043e175e3d68",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-27T04:15:12+00:00"
+}
