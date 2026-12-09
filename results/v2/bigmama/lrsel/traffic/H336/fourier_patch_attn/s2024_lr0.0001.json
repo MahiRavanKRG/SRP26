@@ -1,0 +1,64 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "traffic",
+ "pred_len": 336,
+ "seq_len": 336,
+ "model": "fourier_patch_attn",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.0001,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "fresh_experiments/models.py:TwoStageFourierPatchAttentionNet"
+ },
+ "params": 50360790,
+ "split": {
+  "train_end": 12280,
+  "val_end": 14035,
+  "test_end": 17544,
+  "n_train": 11609,
+  "n_val": 1420,
+  "n_test": 3174
+ },
+ "dataset_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+ "epochs_run": 9,
+ "best_epoch": 4,
+ "train_time_sec": 9163.27,
+ "val_mse": 0.3603143539065284,
+ "val_curve": [
+  0.375015,
+  0.362659,
+  0.361541,
+  0.360314,
+  0.36066,
+  0.360813,
+  0.362037,
+  0.361463,
+  0.36273
+ ],
+ "window_hours": 336.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 9163.29,
+ "provenance": {
+  "commit": "2bbb3a924e148cdd9d6200105be340a36cb1e186",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-28T07:08:20+00:00"
+}

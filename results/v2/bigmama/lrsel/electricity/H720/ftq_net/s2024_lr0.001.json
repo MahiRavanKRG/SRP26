@@ -1,0 +1,65 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "electricity",
+ "pred_len": 720,
+ "seq_len": 336,
+ "model": "ftq_net",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.001,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "fresh_experiments/models.py:TwoStageFourierCrossAttentionNet (alias TwoStageFourierTQNet)"
+ },
+ "params": 39812285,
+ "split": {
+  "train_end": 18412,
+  "val_end": 21043,
+  "test_end": 26304,
+  "n_train": 17357,
+  "n_val": 1912,
+  "n_test": 4542
+ },
+ "dataset_sha256": "7e45845d54c5219bad0ae6bc1b5316cf8ff9cead5d33fa998a5a51c2e4a497ad",
+ "epochs_run": 10,
+ "best_epoch": 5,
+ "train_time_sec": 19169.53,
+ "val_mse": 0.17856505929212538,
+ "val_curve": [
+  0.18353,
+  0.184867,
+  0.178592,
+  0.179719,
+  0.178565,
+  0.183283,
+  0.182596,
+  0.18271,
+  0.17913,
+  0.181567
+ ],
+ "window_hours": 720.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 19169.55,
+ "provenance": {
+  "commit": "2bbb3a924e148cdd9d6200105be340a36cb1e186",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-28T21:56:55+00:00"
+}

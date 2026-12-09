@@ -1,0 +1,486 @@
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh1", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTh2", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm1", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "ETTm2", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "electricity", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 5}
+{"phase": "foundation", "dataset": "solar", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 5}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 2}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 4}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 0, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 1, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 2, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 3, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 4, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 5, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 6, "n_parts": 8}
+{"phase": "foundation", "dataset": "traffic", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1", "part": 7, "n_parts": 8}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 96, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 192, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 336, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "none", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "fourier", "seed": 2026, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2024, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2025, "windows": "stride1"}
+{"phase": "foundation", "dataset": "weather", "horizon": 720, "model": "chronos_t5", "decouple": "trend_fourier", "seed": 2026, "windows": "stride1"}

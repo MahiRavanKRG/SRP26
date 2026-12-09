@@ -1,0 +1,69 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "ETTm1",
+ "pred_len": 96,
+ "seq_len": 336,
+ "model": "ftq_net",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.005,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "fresh_experiments/models.py:TwoStageFourierCrossAttentionNet (alias TwoStageFourierTQNet)"
+ },
+ "params": 626251,
+ "split": {
+  "train_end": 34560,
+  "val_end": 46080,
+  "test_end": 57600,
+  "n_train": 34129,
+  "n_val": 11425,
+  "n_test": 11425
+ },
+ "dataset_sha256": "6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e",
+ "epochs_run": 14,
+ "best_epoch": 9,
+ "train_time_sec": 497.09,
+ "val_mse": 0.38256378388306606,
+ "val_curve": [
+  0.390767,
+  0.398391,
+  0.398781,
+  0.393906,
+  0.388823,
+  0.383041,
+  0.388196,
+  0.383882,
+  0.382564,
+  0.385808,
+  0.38846,
+  0.388234,
+  0.388986,
+  0.38926
+ ],
+ "window_hours": 24.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 497.09,
+ "provenance": {
+  "commit": "2bbb3a924e148cdd9d6200105be340a36cb1e186",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-27T10:10:08+00:00"
+}

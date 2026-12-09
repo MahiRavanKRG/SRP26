@@ -1,0 +1,70 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "solar",
+ "pred_len": 720,
+ "seq_len": 336,
+ "model": "freq_mlp",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.005,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "models/baselines.py:FreqMLP",
+  "revin": "parameter-free wrapper (v2 protocol; Sept source had none)",
+  "model_notes": "FreqMLP contains no frequency transform (time-domain shared MLP)"
+ },
+ "params": 136016,
+ "split": {
+  "train_end": 36792,
+  "val_end": 42048,
+  "test_end": 52560,
+  "n_train": 35737,
+  "n_val": 4537,
+  "n_test": 9793
+ },
+ "dataset_sha256": "230327ef72d2abb387939d4a35d6fd34f1066071bc7c40ce7ecf5531a0122ac2",
+ "epochs_run": 13,
+ "best_epoch": 8,
+ "train_time_sec": 32315.86,
+ "val_mse": 0.17934374057064542,
+ "val_curve": [
+  0.184243,
+  0.184148,
+  0.18529,
+  0.180332,
+  0.186128,
+  0.181702,
+  0.180467,
+  0.179344,
+  0.184194,
+  0.181422,
+  0.183574,
+  0.183797,
+  0.181875
+ ],
+ "window_hours": 120.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 32315.86,
+ "provenance": {
+  "commit": "d5909ed50fc751914bd924d0467f235b630b9b22",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-12-05T19:15:02+00:00"
+}

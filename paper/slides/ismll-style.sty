@@ -1,0 +1,309 @@
+% This package provides customization for:
+%  - hyperref setup (link color, etc.)
+%  - tcolorbox styles
+%  - wrapfigure patch
+%  - code styles (python, yaml)
+%  - tikz styles
+%  - theorem styles
+
+% chktex-file 41
+\NeedsTeXFormat{LaTeX2e}[2024-01-06]% chktex 8
+\ProvidesPackage{ismll-style}[2024-11-18 package ismll-style]% chktex 8
+
+% region option processing -------------------------------------------------------------
+\DeclareOption*{\PackageError{ismll-style}{Unknown option '\CurrentOption'}{}}%
+\ProcessOptions\relax
+% endregion option processing ----------------------------------------------------------
+
+
+% region requirements ------------------------------------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{xstring}
+% endregion requirements ---------------------------------------------------------------
+
+
+% region tcolorbox styles --------------------------------------------------------------
+\NewDocumentEnvironment{quotebox}{d<> o}{%
+	%TODO: title - quote - author
+	\IfValueT{#1}{\onslide<#1>}
+	%
+	\begin{tcolorbox}[%
+		colback=black!8!white,
+		colframe=black!8,
+		notitle,
+		sharp corners,
+		borderline west={3mm}{0pt}{red!80!black},
+		enhanced,
+		breakable
+	]
+}{%
+	\IfValueT{#2}{\raggedleft\newline\footnotesize\hspace*{\fill} --- \textsl{#2}}
+	\end{tcolorbox}
+	%
+	\IfValueT{#1}{\onslide}
+}
+% endregion tcolorbox styles -----------------------------------------------------------
+
+
+% region wrapfigure patch --------------------------------------------------------------
+% this patch fixes the whitespace before a wrapfigure
+\RequirePackage{wrapfig}
+\let\oldwrapfigure\wrapfigure
+\let\oldendwrapfigure\endwrapfigure
+\let\oldwraptable\wraptable
+\let\oldendwraptable\endwraptable
+\RenewDocumentEnvironment{wrapfigure}{O{} m O{\wrapoverhang} m}{%
+	\oldwrapfigure[#1]{#2}[#3]{#4}%
+	\vspace{-\intextsep}%  Defaults to 0pt \plus 0pt \minus 0pt
+	}{\oldendwrapfigure}
+
+\RenewDocumentEnvironment{wraptable}{ O{} m O{\wrapoverhang} m}{%
+	\oldwraptable[#1]{#2}[#3]{#4}%
+	\vspace{-\intextsep}%  Defaults to 0pt \plus 0pt \minus 0pt
+	}{\oldendwraptable}
+% endregion wrapfigure patch -----------------------------------------------------------
+
+
+% region hyperref style ----------------------------------------------------------------
+\RequirePackage{hyperref}
+\definecolor{mydarkblue}{rgb}{0,0.08,0.45}
+\hypersetup{ %
+	%pdfencoding=auto,
+	unicode,
+	naturalnames,
+	%pdftitle={},
+	%pdfauthor={},
+	%pdfsubject={Proceedings of the International Conference on Machine Learning 2019},
+	%pdfkeywords={},
+	pdfborder=0 0 0,
+	pdfpagemode=UseNone,
+	colorlinks=true,
+	linkcolor=mydarkblue,
+	citecolor=mydarkblue,
+	filecolor=mydarkblue,
+	urlcolor=mydarkblue,
+	pdfview=FitH%
+}
+\RequirePackage[normalem]{ulem}
+\DeclareDocumentCommand{\link}{mm}{\href{#1}{\uline{#2}}}
+% endregion hyperref style -------------------------------------------------------------
+
+
+
+% region code styles -------------------------------------------------------------------
+\RequirePackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+
+
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+
+\lstdefinestyle{python}{
+	  backgroundcolor=\color{white},
+	  frame=single,
+	  commentstyle=\color{deepgreen},
+	  keywordstyle=\color{blue},
+	  numberstyle=\tiny\color{codegray},
+	  stringstyle=\color{codepurple},
+	  basicstyle=\ttfamily\small,
+	  emph={self, @staticmethod},          % Custom highlighting
+	  emphstyle=\color{deepred},
+	  breakatwhitespace=false,
+	  breaklines=true,
+	  captionpos=b,
+	  keepspaces=true,
+	  numbers=none,
+	  numbersep=5pt,
+	  showspaces=false,
+	  showstringspaces=false,
+	  showtabs=false,
+	  tabsize=2,
+	  language=python
+}
+
+\DeclareFixedFont{\ttb}{T1}{txtt}{bx}{n}{11} % for bold
+\DeclareFixedFont{\ttm}{T1}{txtt}{m}{n}{11}  % for normal
+\DeclareFixedFont{\tti}{T1}{txtt}{m}{it}{11}  % for italic
+
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+
+
+
+\lstdefinestyle{pythonstyle}{%
+	language=Python,
+	basicstyle={\ttm},
+	commentstyle={\tti\color{gray}},
+	emphstyle={\ttb\color{deepgren}},    % Custom highlighting style
+	identifierstyle={},
+	keywordstyle={\ttb\color{deepblue}},
+	stringstyle={\color{deepred}},
+	% Extra Keywords
+	morekeywords={as},              % Add keywords here
+	morestring=[s]{"""}{"""},% chktex 18
+	morendkeywords={},
+	emph={__init__, __name__},           % Custom highlighting
+	numbers=left, % <none|left|right>
+	stepnumber=1, % All lines with “line number ≡ 0 modulo hnumber i” get a line number. default=1
+	numberfirstline=false,
+	numberstyle={\texttt\tiny},
+	numbersep=10pt,% is the distance between number and listing. default=10pt
+	numberblanklines=true,% If this is set to false, blank lines get no printed line number. default=true
+	firstnumber=auto,% <auto|last|number>, auto lets the package choose the first number
+	name={},
+	linewidth=\textwidth,
+	boxpos=c, % <b,c,t>
+	frame=single,
+	framexleftmargin=7mm,
+	backgroundcolor={\usebeamercolor[bg]{block body}},
+	showstringspaces=false,
+	escapeinside={!}{!},
+}
+
+
+\lstset{breaklines=true, basicstyle=\ttfamily}
+
+\lstdefinestyle{lolstyle}{%
+	language=python,                   % the language of the code
+	backgroundcolor=\color{white},     % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}; should come as last argument
+	basicstyle=\ttfamily\footnotesize, % the size of the fonts that are used for the code
+	breakatwhitespace=false,           % sets if automatic breaks should only happen at whitespace
+	breaklines=true,                   % sets automatic line breaking
+	captionpos=b,                      % sets the caption-position to bottom
+	commentstyle=\color{mygreen},      % comment style
+	deletekeywords={},                 % if you want to delete keywords from the given language
+	% escapeinside={\%*}{*)},            % if you want to add LaTeX within your code
+	extendedchars=true,                % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+	firstnumber=1000,                  % start line enumeration with line 1000
+	frame=single,                      % adds a frame around the code
+	keepspaces=true,                   % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+	keywordstyle=\color{blue},         % keyword style
+	emph={MyClass,__init__},           % Custom highlighting
+	emphstyle=\ttb\color{deepred},     % Custom highlighting style
+	morekeywords={},                   % if you want to add more keywords to the set
+	numbers=none,                      % where to put the line-numbers; possible values are (none, left, right)
+	numbersep=5pt,                     % how far the line-numbers are from the code
+	numberstyle=\tiny\color{mygray},   % the style that is used for the line-numbers
+	rulecolor=\color{black},           % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+	showspaces=false,                  % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+	showstringspaces=false,            % underline spaces within strings only
+	showtabs=false,                    % show tabs within strings adding particular underscores
+	stepnumber=2,                      % the step between two line-numbers. If it's 1, each line will be numbered
+	stringstyle=\color{mymauve},       % string literal style
+	tabsize=2,                         % sets default tabsize to 2 spaces
+	title=\lstname                     % show the filename of files included with \lstinputlisting; also try caption instead of title
+}
+
+\lstdefinestyle{pystyle}{
+	language=Python,                   %
+	basicstyle=\ttm,                   %
+	otherkeywords={self},              % Add keywords here
+	keywordstyle=\ttb\color{deepblue}, %
+	emph={MyClass,__init__},           % Custom highlighting
+	emphstyle=\ttb\color{deepred},     % Custom highlighting style
+	stringstyle=\color{deepgreen},     %
+	frame=tb,                          % Any extra options here
+	showstringspaces=false             %
+}
+
+\newcommand\YAMLcolonstyle{\color{red}\ttfamily}
+\newcommand\YAMLkeystyle{\color{brown}\ttfamily\footnotesize}
+\newcommand\YAMLvaluestyle{\color{black}\ttfamily}
+\newcommand\YAMLstringstyle{\color{olive}\ttfamily}
+% here is a macro expanding to the name of the language
+% (handy if you decide to change it further down the road)
+\newcommand\language@yaml{yaml}
+
+\expandafter\expandafter\expandafter\lstdefinelanguage
+\expandafter{\language@yaml}
+{
+	keywords={true,false,null,y,n},
+	keywordstyle=\color{darkgray}\bfseries,
+	basicstyle=\YAMLkeystyle,                                 % assuming a key comes first
+	sensitive=false,
+	comment=[l]{\#},
+	morecomment=[s]{/*}{*/},
+	commentstyle=\color{purple}\ttfamily,
+	stringstyle=\YAMLstringstyle\ttfamily,
+	moredelim=[l][\color{orange}]{\&},
+	moredelim=[l][\color{magenta}]{*},
+	moredelim=**[il][\YAMLcolonstyle{:}\YAMLvaluestyle]{:},   % switch to value style at :
+	morestring=[b]',  % chktex 18
+	morestring=[b]",  % chktex 18
+	literate =    {---}{{\ProcessThreeDashes}}3
+	              {>}{{\textcolor{red}\textgreater}}1
+	              {|}{{\textcolor{red}\textbar}}1
+	              {\ -\ }{{\mdseries\ -\ }}3,
+}
+
+% switch to key style at EOL
+\lst@AddToHook{EveryLine}{\ifx\lst@language\language@yaml\YAMLkeystyle\fi}
+% endregion code styles ----------------------------------------------------------------
+
+
+
+
+% region tikz styles -------------------------------------------------------------------
+\RequirePackage{tikz}
+\tikzset{->-/.style={
+	decoration={markings, mark=at position #1 with {\pgftransformscale{2}\arrow{latex}}},
+	postaction={decorate}
+	}
+}\tikzset{->-/.default=0.6}
+% endregion tikz styles ----------------------------------------------------------------
+
+% region theorem styles ----------------------------------------------------------------
+\@ifclassloaded{beamer}{%
+	% do not use iof beamer loaded!!
+}{%
+	\RequirePackage{amsthm}
+
+	\theoremstyle{plain}% default
+	\newtheorem{theorem}{Theorem}%[section]
+	\newtheorem{conjecture}[theorem]{Conjecture}
+	\newtheorem{proposition}[theorem]{Proposition}
+	\newtheorem{conclusion}[theorem]{Conlusion}
+	\newtheorem{corollary}[theorem]{Corollary}
+
+	\newtheorem*{theorem*}{Theorem} %[chapter]
+	\newtheorem*{conjecture*}{Conjecture}
+	\newtheorem*{proposition*}{Proposition}
+	\newtheorem*{conclusion*}{Conlusion}
+	\newtheorem*{corollary*}{Corollary}
+
+
+	\theoremstyle{definition}
+	\newtheorem{construction}[theorem]{Construction}
+	\newtheorem{lemma}[theorem]{Lemma}
+	\newtheorem{defn}[theorem]{Definition}
+	\newtheorem{definition}[theorem]{Definition}
+	\newtheorem{desi}[theorem]{Desideratum}
+	\newtheorem{example}[theorem]{Example}
+	\newtheorem{exercise}[theorem]{Exercise}
+
+	\newtheorem*{construction*}{Construction}
+	\newtheorem*{lemma*}{Lemma}
+	\newtheorem*{defn*}{Definition}
+	\newtheorem*{desi*}{Desideratum}
+	\newtheorem*{example*}{Example}
+	\newtheorem*{exercise*}{Exercise}
+
+	\theoremstyle{remark}
+	\newtheorem{remark}[theorem]{Remark}
+	\newtheorem{question}[theorem]{Question}
+	\newtheorem{counter-example}[theorem]{Counter-Example}
+
+	\newtheorem*{remark*}{Remark}
+	\newtheorem*{counter-example*}{Counter-Example}
+	\newtheorem*{question*}{Question}
+}
+% endregion theorem styles -------------------------------------------------------------

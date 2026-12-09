@@ -1,0 +1,65 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "ETTm1",
+ "pred_len": 720,
+ "seq_len": 336,
+ "model": "wavelet_dlinear",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.005,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "models/baselines.py:WaveletEnhancedDLinear",
+  "revin": "parameter-free wrapper (v2 protocol; Sept source had none)"
+ },
+ "params": 5492929,
+ "split": {
+  "train_end": 34560,
+  "val_end": 46080,
+  "test_end": 57600,
+  "n_train": 33505,
+  "n_val": 10801,
+  "n_test": 10801
+ },
+ "dataset_sha256": "6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e",
+ "epochs_run": 9,
+ "best_epoch": 4,
+ "train_time_sec": 102.1,
+ "val_mse": 0.9791454102657935,
+ "val_curve": [
+  1.001604,
+  0.995463,
+  0.987267,
+  0.979145,
+  1.000372,
+  0.999463,
+  0.991381,
+  1.002463,
+  0.989042
+ ],
+ "window_hours": 180.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 102.11,
+ "provenance": {
+  "commit": "2bbb3a924e148cdd9d6200105be340a36cb1e186",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-27T05:46:39+00:00"
+}

@@ -1,0 +1,73 @@
+{
+ "harness_version": "2.0.0",
+ "set": "bigmama",
+ "phase": "lrsel",
+ "dataset": "electricity",
+ "pred_len": 720,
+ "seq_len": 336,
+ "model": "fourier_attn",
+ "seed": 2024,
+ "hparams": {
+  "lr": 0.0001,
+  "batch_size": 32,
+  "max_epochs": 30,
+  "patience": 5,
+  "optimizer": "Adam",
+  "scheduler": "cosine",
+  "precision": "fp32"
+ },
+ "model_info": {
+  "source": "fresh_experiments/models.py:TwoStageFourierAttentionNet"
+ },
+ "params": 39595230,
+ "split": {
+  "train_end": 18412,
+  "val_end": 21043,
+  "test_end": 26304,
+  "n_train": 17357,
+  "n_val": 1912,
+  "n_test": 4542
+ },
+ "dataset_sha256": "7e45845d54c5219bad0ae6bc1b5316cf8ff9cead5d33fa998a5a51c2e4a497ad",
+ "epochs_run": 18,
+ "best_epoch": 13,
+ "train_time_sec": 30178.77,
+ "val_mse": 0.19214136766472012,
+ "val_curve": [
+  0.25555,
+  0.239469,
+  0.211819,
+  0.200119,
+  0.195228,
+  0.192503,
+  0.19299,
+  0.193231,
+  0.192239,
+  0.192758,
+  0.193283,
+  0.193323,
+  0.192141,
+  0.194448,
+  0.196673,
+  0.19643,
+  0.196684,
+  0.197368
+ ],
+ "window_hours": 720.0,
+ "daily_cycle_resolvable": true,
+ "wall_time_sec": 30178.81,
+ "provenance": {
+  "commit": "2bbb3a924e148cdd9d6200105be340a36cb1e186",
+  "dirty": false,
+  "host": "bigmama",
+  "python": "3.13.18",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "pandas": "3.0.2",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "platform": "Linux-6.8.0-31-generic-x86_64-with-glibc2.39"
+ },
+ "finished_utc": "2026-11-28T00:40:50+00:00"
+}

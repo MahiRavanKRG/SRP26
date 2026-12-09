@@ -1,0 +1,368 @@
+
+
+%% REQUIRED PACKAGES
+%  mathtools, physics, amsmath
+
+
+%%% Notes
+% \DeclareMathOperator{cmd}{operator}
+% \DeclareMathOperator*{}{} => with limits like max or lim
+
+
+%%
+% Useful commands:
+%\checkmark
+%\lightning
+%\cmark
+%\xmark
+
+
+% chktex-file 41
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ismll-mathoperators}[2024/03/13]
+
+
+% region preamble ----------------------------------------------------------------------
+\RequirePackage{faktor}
+\RequirePackage{physics}
+\RequirePackage{mathtools}
+\RequirePackage{amsmath}
+\RequirePackage{amsfonts}
+\@ifpackageloaded{stix}{}{\RequirePackage{amssymb}}
+\RequirePackage{xparse}
+% When loading bold math, delcare hmmax and bmmax before !!!
+\ProvideDocumentCommand{\hmmax}{}{0}
+\ProvideDocumentCommand{\bmmax}{}{0}
+\RequirePackage{bm}
+\RequirePackage{mathtools}
+\RequirePackage{pifont}
+% endregion preamble -------------------------------------------------------------------
+
+
+
+% region beamer-aware operators --------------------------------------------------------
+% https://tex.stackexchange.com/q/565971
+\@ifclassloaded{beamer}{%
+\RequirePackage{letltxmacro}
+\LetLtxMacro{\old@underbrace}  {\underbrace}
+\LetLtxMacro{\old@overbrace}   {\overbrace}
+\LetLtxMacro{\old@underbracket}{\underbracket}
+\LetLtxMacro{\old@overbracket} {\overbracket}
+\LetLtxMacro{\old@underset}    {\underset}
+\LetLtxMacro{\old@overset}     {\overset}
+
+\DeclareDocumentCommand{\underbrace}{d<> m e{_}}{%
+  \IfValueTF{#1}{% IF <overlay-specification> given
+    \old@underbrace{#2\onslide<#1>}_{#3}\onslide
+  }{% ELSE
+    \old@underbrace{#2}_{#3}
+  }%
+}%
+
+\DeclareDocumentCommand{\overbrace}{d<> m e{^}}{%
+  \IfValueTF{#1}{% IF <overlay-specification> given
+      \onslide<#1>\old@overbrace{\onslide<1->#2}^{#3}\onslide
+  }{% ELSE
+    \old@overbrace{#2}^{#3}
+  }%
+}%
+
+
+\DeclareDocumentCommand{\underbracket}{d<> m e{_}}{%
+  \IfValueTF{#1}{% IF <overlay-specification> given
+    \old@underbracket{#2\onslide<#1>}_{#3}\onslide
+  }{% ELSE
+    \old@underbracket{#2}_{#3}
+  }%
+}%
+
+\DeclareDocumentCommand{\overbracket}{d<> m e{^}}{%
+  \IfValueTF{#1}{% IF <overlay-specification> given
+    \onslide<#1>\old@overbracket{\onslide<1->#2}^{#3}\onslide
+  }{% ELSE
+    \old@overbracket{#2}^{#3}
+  }%
+}%
+
+
+\DeclareDocumentCommand{\underset}{d<> m m}{%
+  \IfValueTF{#1}{% IF <overlay-specification> given
+    \onslide<#1>\old@underset{\onslide<1->#2}{#3}\onslide
+  }{% ELSE
+    \old@underset{#2}{#3}
+  }%
+}%
+
+\DeclareDocumentCommand{\overset}{d<> m m}{%
+  \IfValueTF{#1}{% IF <overlay-specification> given
+    \old@overset{#2\onslide<#1>}{#3}\onslide
+  }{% ELSE
+    \old@overset{#2}{#3}
+  }%
+}%
+}{} % end if beamer
+% endregion beamer-aware operators -----------------------------------------------------
+
+
+
+% region matrices ----------------------------------------------------------------------
+\newcommand{\mat}[2][c]{\begin{matrix*}[#1]#2\end{matrix*}}
+\renewcommand{\pmat}[2][c]{\begin{pmatrix*}[#1]#2\end{pmatrix*}}  %override pauli-matrix
+\newcommand{\bmat}[2][c]{\begin{bmatrix*}[#1]#2\end{bmatrix*}}
+\newcommand{\arr}[2]{\begin{array}{#1}#2\end{array}}
+\newcommand{\parr}[2]{\left(\begin{array}{#1}#2\end{array}\right)}
+\newcommand{\barr}[2]{\left[\begin{array}{#1}#2\end{array}\right]}
+% Small matrices
+\newcommand{\smat}[2][c]{\begin{smallmatrix*}[#1]#2\end{smallmatrix*}}
+\newcommand{\bsmat}[2][c]{\begin{bsmallmatrix*}[#1]#2\end{bsmallmatrix*}}
+\newcommand{\psmat}[2][c]{\begin{psmallmatrix*}[#1]#2\end{psmallmatrix*}}
+%\newcommand{\smat}[1]{\begin{smallmatrix}  #1 \end{smallmatrix}}
+%\newcommand{\bsmat}[1]{\begin{bsmallmatrix} #1 \end{bsmallmatrix}}
+%\newcommand{\psmat}[1]{\begin{psmallmatrix} #1 \end{psmallmatrix}}
+% endregion matrices -------------------------------------------------------------------
+
+
+% region miscelaneous ------------------------------------------------------------------
+\providecommand{\Lightning}{\ensuremath{\downzigzagarrow}}
+\providecommand{\lightning}{\text{\Large\Lightning}}
+\providecommand{\contradiction}{\Lightning}
+\newcommand  {\mvert}    {\;\middle|\;}
+%\newcommand  {\xmark}    {\sffamily X}
+%\newcommand  {\cmark}    {\ding{51}}
+\newcommand  {\lto}      {\longrightarrow}  %longer arrows
+\newcommand  {\lmapsto}  {\longmapsto}
+\newcommand  {\from}     {\leftarrow}
+\newcommand  {\lfrom}    {\longleftarrow}
+\newcommand  {\lmapsfrom}{\longmapsfrom}
+\newcommand  {\T}        {^{\mkern-2mu\mathsf{T} \!} }    %% transpose for capital variables
+\renewcommand{\H}        {^{\mkern-2mu\mathsf{H} \!} }    %% transpose for capital variables
+\renewcommand{\t}        {^{_{\mkern-1mu\bm{\mathsf{T}}}\!} } %% transpose for small   variables
+\newcommand  {\del}      { {{\scriptstyle\Delta}} }
+%\DeclareDocumentCommand{\x}{}{\times}
+\newcommand  {\NaN}      {\texttt{NaN}}
+\let\oldpm\pm
+\RenewDocumentCommand{\pm}{}{\ensuremath{\oldpm}}
+\newcommand  {\p}        {\textup{\texttt{+}}}   %small (unary) plus
+\newcommand  {\m}        {\textup{\texttt{-}}}  %small (unary) minus
+\newcommand  {\underarrow} [2] {\underset{\overset{\uparrow}{\mathclap{#2}}}{#1}}
+\newcommand  {\overarrow} [2] {\overset{\overset{\mathclap{#2}}{\downarrow}}{#1}}
+\newcommand  {\Walpha}   {\BW\!\!\bm{\alpha}} %referencing Wolfram-alpha
+\newcommand  {\const}    {\text{const.}}
+% fractions
+\newcommand{\pfrac} [2]{\left(\frac {#1}{#2}\right)}
+\newcommand{\ptfrac}[2]{\left(\tfrac{#1}{#2}\right)}
+% endregion miscelaneous ---------------------------------------------------------------
+
+
+
+% region sets --------------------------------------------------------------------------
+\DeclareMathOperator  {\dom}      {\mathbf{dom}}
+\DeclareMathOperator  {\vol}      {vol}
+\DeclareMathOperator  {\pot}      {\mathbf{Pot}}
+\DeclareMathOperator* {\esssup}   {ess\,sup}
+\DeclareMathOperator* {\supp}     {supp}
+% endregion sets -----------------------------------------------------------------------
+
+
+
+% region ordinal numbers ---------------------------------------------------------------
+%\newcommand {\st} {\textsuperscript{st}}  %overwrites strikeout (soul)
+\newcommand   {\nd} {\textsuperscript{nd}\ }
+\newcommand   {\rd} {\textsuperscript{rd}\ }
+\newcommand   {\oo} {\textsuperscript{oo}\ }
+\renewcommand {\th} {\textsuperscript{th}\ }
+% endregion ordinal numbers ------------------------------------------------------------
+
+
+
+% region special functions -------------------------------------------------------------
+\DeclareMathOperator{\one}    {\mathds{1}}  % indicator
+\DeclareMathOperator{\id}     {id}          % identity
+\DeclareMathOperator{\sign}   {sign}  % signum
+\DeclareMathOperator{\rect}   {rect}  % rect function
+\DeclareMathOperator{\dist}   {dist}  % distance metric
+\DeclareMathOperator{\Sim}    {sim}   % similarity
+%\DeclareMathOperator{\erf}    {erf}  % contained in physics package
+\DeclareMathOperator{\erfc}   {erfc}  % complementary error function
+\DeclareMathOperator{\sinc}   {sinc}  % sinus cardinalis function
+\DeclareMathOperator{\isin}   {\sin^{-1}}  % inverse trigonometric functions
+\DeclareMathOperator{\icos}   {\cos^{-1}}  % inverse trigonometric functions
+\DeclareMathOperator{\itan}   {\tan^{-1}}  % inverse trigonometric functions
+\DeclareMathOperator{\isinh}  {\sinh^{-1}}  % inverse trigonometric functions
+\DeclareMathOperator{\icosh}  {\cosh^{-1}}  % inverse trigonometric functions
+\DeclareMathOperator{\itanh}  {\tanh^{-1}}  % inverse trigonometric functions
+\DeclareMathOperator{\arsinh} {arsinh} % inverse hyperbolic trigonometric functions
+\DeclareMathOperator{\arcosh} {arcosh} % inverse hyperbolic trigonometric functions
+\DeclareMathOperator{\artanh} {artanh} % inverse hyperbolic trigonometric functions
+\DeclareMathOperator{\atan2}  {atan2}  % two-argument inverse tangent
+% endregion special functions ----------------------------------------------------------
+
+
+
+% region embellishments ----------------------------------------------------------------
+\newcommand   {\conj}  [1] {\overline {#1}}
+\renewcommand {\Hat}   [1] {\widehat  {#1}}
+\renewcommand {\Bar}   [1] {\overline {#1}}
+\renewcommand {\Tilde} [1] {\widetilde{#1}}
+% endregion embellishments -------------------------------------------------------------
+
+
+
+% region Relations ---------------------------------------------------------------------
+\providecommand{\coloniff}   {\mathrel{\vcentcolon\Longleftrightarrow}}
+\providecommand{\defiff}     {\mathrel{\overset{\text{def}}{\iff}}}
+\providecommand{\iseq}       {\mathrel{\overset{?}{=}}}
+\providecommand{\ISeq}       {\mathrel{\overset{!}{=}}}
+\providecommand{\hateq}{\mathrel{\widehat{=}}}
+\providecommand{\eq}{\ensuremath{{}={}}} %equal sign with proper spaceing. useful for tabular{c @\eq c}
+\providecommand{\defeq}      {\mathrel{\overset{\text{def}}{=}}}
+\providecommand{\Mid}        {\bigm\vert}
+\providecommand{\ox}         {\otimes}
+%\newcommand {\x}          {\times}
+\providecommand{\s}  [2]     {\genfrac{\{}{\}}{0pt}{}{#1}{#2}}
+\providecommand{\notimplies} {\mathrel{{\ooalign{\hidewidth$\not\phantom{=}$\hidewidth\cr$\implies$}}}}
+% endregion Relations ------------------------------------------------------------------
+
+
+
+% region Linear Algebra ----------------------------------------------------------------
+\let\ketbra\dyad
+%\DeclareMathOperator{\rank}  {rank}  % contained in physics package
+%\DeclareMathOperator{\tr}    {tr}    % contained in physics package
+\DeclareMathOperator {\Fun}   {Fun}   % space of  functions
+\DeclareMathOperator {\GL}    {GL}    % general linear group
+\DeclareMathOperator {\Ker}   {Ker}   % kernel
+\DeclareMathOperator {\Lin}   {Lin}   % space of linear functions
+\DeclareMathOperator {\Mat}   {Mat}   % space of matrices
+\DeclareMathOperator {\Null}  {Null}  % null space
+\DeclareMathOperator {\Ran}   {Ran}   % range
+\DeclareMathOperator {\Span}  {Span}  % linear span
+\DeclareMathOperator {\diag}  {diag}  % diagonal of matrix or vector
+\DeclareMathOperator {\eye}   {{\mathbb I}} % identity tensor
+\DeclareMathOperator {\spec}  {spec}  % spectrum
+% endregion Linear Algebra -------------------------------------------------------------
+
+
+
+% region optimization ------------------------------------------------------------------
+\DeclareMathOperator*{\minimize} {minimize}
+\DeclareMathOperator*{\maximize} {maximize}
+\DeclareMathOperator*{\argmin}   {arg min}
+\DeclareMathOperator*{\argmax}   {arg max}
+%\DeclareMathOperator {\span} {{span}}      % linear  hull
+\DeclareMathOperator {\lin}  { { lin} }     % linear  hull
+\DeclareMathOperator {\aff}  { { aff} }     % affine  hull
+\DeclareMathOperator {\conv} { {conv} }     % convex  hull
+\DeclareMathOperator {\cone} { {cone} }     % conical hull
+% endregion optimization ---------------------------------------------------------------
+
+
+
+%region calculus -----------------------------------------------------------------------
+\DeclareMathOperator{\Hess}{H}         % Hessian
+\renewcommand {\d} {\mathrm{d}}
+\newcommand   {\D} {\mathrm{D}}
+\newcommand   {\pdiff} [2][] {\frac{\partial #1}{\partial #2}} %partial derivative d/dx
+\newcommand   {\tpdiff} [2][] {\tfrac{\partial #1}{\partial #2}} %partial derivative d/dx
+\newcommand   {\diff} [2][] {\frac{\d #1}{\d #2}} %partial derivative d/dx
+\newcommand   {\Int}   [1]   { \int\limits_{\mathclap{#1}} } % for overwide domain args
+\newcommand   {\Sum}{\displaystyle\sum\limits}
+\DeclareMathOperator {\intinf} {\textstyle    \int\nolimits_{\m\infty}^{\p\infty}}
+\DeclareMathOperator {\intInf} {\textstyle    \int\limits_  {\m\infty}^{\p\infty}}
+\DeclareMathOperator {\Intinf} {\displaystyle \int\nolimits_{\m\infty}^{\p\infty}}
+\DeclareMathOperator {\IntInf} {\displaystyle \int\limits_  {\m\infty}^{\p\infty}}
+%endregion calculus --------------------------------------------------------------------
+
+
+
+% region probability -------------------------------------------------------------------
+\newcommand  {\iid}      {\text{iid}}
+\newcommand  {\iidsim}   {\overset{\text{iid}}{\sim}}
+% operators
+\DeclareMathOperator{\E}     {{\bm{\mathrm{E}}}}  % Expected value
+\DeclareMathOperator{\cov}   {cov}                % covariance lower
+\DeclareMathOperator{\Cov}   {Cov}                % Covariance upper
+\DeclareMathOperator{\corr}  {corr}               % correlation
+\DeclareMathOperator{\Var}   {Var}                % Variance
+\DeclareMathOperator{\Bias}  {Bias}               % Bias
+\DeclareMathOperator{\mean}  {mean}               % Mean
+\DeclareMathOperator{\median}{median}             % Median
+\DeclareMathOperator{\Mode}  {mode}               % Mode
+% distributions
+\DeclareMathOperator{\Ber}   {Ber}                % Bernoulli distribution
+\DeclareMathOperator{\Cat}   {Cat}                % Categorical distribution
+\DeclareMathOperator{\Dir}   {Dir}                % Dirichlet distribution
+\DeclareMathOperator{\Exp}   {Exp}                % Exponential distribution
+\DeclareMathOperator{\Gam}   {\Gamma}             % Gamma distribution
+\DeclareMathOperator{\Lap}   {Lap}                % Laplace distribution
+\DeclareMathOperator{\Mul}   {Mul}                % Multinomial distribution
+\DeclareMathOperator{\Poi}   {Poi}                % Poisson distribution
+\DeclareMathOperator{\Unif}  {\mathbf{Unif}}      % Uniform distribution
+% endregion probability ----------------------------------------------------------------
+
+
+
+% region abstract algebra --------------------------------------------------------------
+\DeclareMathOperator {\Gal}   {Gal}   % Galois group
+\DeclareMathOperator {\Aut}   {Aut}   % Automorphism group
+\DeclareMathOperator {\charK} {char}  % Field characteristic
+% endregion abstract algebra -----------------------------------------------------------
+
+
+
+% region Machine Learning --------------------------------------------------------------
+% operators
+\DeclareMathOperator {\err}  {err} % error term
+\DeclareMathOperator {\clip} {clip} % clipping operator
+\DeclareMathOperator {\prox} {prox} % proximal operator
+\DeclareMathOperator {\proj} {proj} % projection operator
+\DeclareMathOperator {\soft} {soft} % soft thresholding operator
+\DeclareMathOperator {\hard} {hard} % hard thresholding operator
+% data splits
+\newcommand{\train} {\text{train}} % hard thresholding operator
+\newcommand{\val}   {\text{val}} % hard thresholding operator
+\newcommand{\test}  {\text{test}} % hard thresholding operator
+% methods
+\newcommand          {\ols}   {\textsc{ols}} % ordinary least squares
+% activation functions
+\DeclareMathOperator {\relu}     {\textsc{R}e\textsc{lu}}
+\DeclareMathOperator {\leakyrelu}{\textsc{L}eaky\textsc{R}e\textsc{lu}}
+\DeclareMathOperator {\elu}      {\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
+\DeclareMathOperator {\selu}     {\textsc{S}caled\textsc{E}xponential\textsc{L}inear\textsc{U}nit}
+\DeclareMathOperator {\softsign} {softsign}
+\DeclareMathOperator {\harshrink}{hardshrink}
+\DeclareMathOperator {\sigmoid}  {sigmoid}
+\DeclareMathOperator {\softmax}  {softmax}
+\DeclareMathOperator {\softplus} {softplus}
+\DeclareMathOperator {\logit}    {logit}
+\DeclareMathOperator {\probit}   {probit}
+% model components
+\DeclareMathOperator {\enc} {enc}  % encoder
+\DeclareMathOperator {\dec} {dec}  % decoder
+\DeclareMathOperator {\Att} {Att}  % Attention
+\DeclareMathOperator {\Emb} {Emb}  % Embedding
+% model types
+\DeclareMathOperator {\CNN} {CNN}  % Convolutional neural network
+\DeclareMathOperator {\FFN} {FFN}  % Feed forward network
+\DeclareMathOperator {\GAT} {GAT}  % Graph attention network
+\DeclareMathOperator {\GCN} {GCN}  % Graph convolutional network
+\DeclareMathOperator {\GNN} {GNN}  % Graph neural network
+\DeclareMathOperator {\MLP} {MLP}  % Multilayer perceptron
+% RNNs
+\DeclareMathOperator {\GRU} {GRU}  % Gated recurrent unit
+\DeclareMathOperator {\LSTM}{LSTM} % Long short-term memory
+\DeclareMathOperator {\RNN} {RNN}  % Recurrent neural network
+\DeclareMathOperator {\GRUCell}  {GRUCell}   % Gated recurrent unit cell
+\DeclareMathOperator {\LSTMCell} {LSTMCell}  % Long short-term memory cell
+\DeclareMathOperator {\RNNCell}  {RNNCell}   % Recurrent neural network cell
+% loss functions
+\DeclareMathOperator*{\AUC}  {AUC}  % Area under curve
+\DeclareMathOperator*{\MAE}  {MAE}  % Mean absolute error
+\DeclareMathOperator*{\MSE}  {MSE}  % Mean squared error
+\DeclareMathOperator*{\RMAE} {RMAE} % Relative mean absolute error
+\DeclareMathOperator*{\RMSE} {RMSE} % Root mean squared error
+\DeclareMathOperator*{\RSS}  {RSS}  % Residual sum of squares
+\DeclareMathOperator*{\KL}   {KL}   % Kullback-Leibler divergence
+\DeclareMathOperator*{\NLL}  {NLL}  % Negative log-likelihood
+\DeclareMathOperator*{\ELBO} {ELBO} % Evidence lower bound
+% endregion Machine Learning -----------------------------------------------------------

@@ -1,0 +1,22 @@
+\begin{tabular}{lccccccccc}
+\toprule
+& & \multicolumn{3}{c}{vs.\ Linear} & \multicolumn{2}{c}{vs.\ best trained} & \multicolumn{3}{c}{vs.\ own zero-shot} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+Model & cells & med.\,$\Delta$\% & better & worse & med.\,$\Delta$\% & worse & med.\,$\Delta$\% & better & worse \\
+\midrule
+\multicolumn{10}{l}{\emph{Zero-shot}} \\
+TimesFM-2.5 & 32 & +5.9 & 5 & 8 & +11.2 & 14 & -- & -- & -- \\
+Chronos-Bolt & 32 & +8.2 & 3 & 11 & +15.2 & 18 & -- & -- & -- \\
+Chronos-T5 & 18 & +40.2 & 0 & 18 & +46.1 & 18 & -- & -- & -- \\
+TTM-R1 & 8 & +37.0 & 0 & 5 & +43.8 & 8 & -- & -- & -- \\
+TTM-R2 & 32 & +19.9 & 0 & 19 & +26.3 & 25 & -- & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\emph{Fine-tuned}} \\
+Chronos-Bolt LoRA & 26 & -3.2 & 7 & 1 & +2.8 & 1 & -9.3 & 17 & 0 \\
+Chronos-Bolt LoRA + F & 23 & +51.5 & 2 & 21 & +67.8 & 21 & -8.4 & 12 & 4 \\
+Chronos-T5 LoRA & 15 & +47.4 & 0 & 15 & +52.2 & 15 & +9.8 & 0 & 6 \\
+Chronos-T5 LoRA + F & 15 & +123.5 & 0 & 15 & +138.2 & 15 & +9.8 & 0 & 10 \\
+TTM-R1 FT & 8 & -0.5 & 2 & 0 & +4.2 & 3 & -25.7 & 7 & 0 \\
+TTM-R2 FT & 32 & +0.1 & 9 & 4 & +4.7 & 8 & -18.5 & 24 & 0 \\
+\bottomrule
+\end{tabular}

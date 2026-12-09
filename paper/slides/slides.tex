@@ -1,0 +1,396 @@
+% SRP26 final presentation (3 Dec 2026), built on the ISMLL slide template
+% (ismll-slides.cls from https://www.uni-hildesheim.de/gitlab/ismll/latex-templates, copied here
+% with its .sty files; logos in icons/). Needs LaTeX >= 2024-01-06 (update MiKTeX).
+% All numbers come from ../v3_learnings/tables/numbers.tex; charts from ../poster/make_poster_figs.py.
+% Compile: pdflatex slides.tex (twice)
+\documentclass[aspectratio=169, 11pt, invertlogo]{ismll-slides}
+% - logo=[all, frametitle, headline, none]; invertlogo: white logo text for the dark frame titles
+
+%%%%%%%%%%%%%%%%
+% BEAMER THEME %  (as in the template's slides-template.tex)
+%%%%%%%%%%%%%%%%
+\usetheme[block=fill, background=light, progressbar=foot, numbering=counter]{metropolis}
+\setbeamertemplate{blocks}[default]
+
+\usetikzlibrary{positioning,arrows.meta}
+\input{../v3_learnings/tables/numbers.tex}
+\graphicspath{{../poster/figures/}}
+
+\definecolor{mOrange}{HTML}{EB811B}
+\definecolor{mTeal}{HTML}{23373B}
+\definecolor{mLight}{HTML}{F4F4F2}
+\definecolor{inkTwo}{HTML}{52514E}
+\definecolor{good}{HTML}{2A78D6}
+\definecolor{bad}{HTML}{E34948}
+
+\newcommand{\takeaway}[1]{\begin{tcolorbox}[enhanced, colback=mLight, colframe=mLight, arc=0pt,
+  boxrule=0pt, borderline west={1mm}{0pt}{mOrange}, left=2mm, top=1mm, bottom=1mm]
+  \textbf{#1}\end{tcolorbox}}
+\newcommand{\src}[1]{{\scriptsize\color{inkTwo}#1}}
+\tikzset{pstep/.style={draw=mTeal, fill=mLight, rounded corners=1mm, align=center,
+  font=\small, inner sep=1mm, minimum height=11mm, text width=22mm},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6mm, mOrange}}
+
+\title{Taking Frequency-Domain Forecasting Apart}
+\subtitle{Lessons from an exploratory study of lightweight multivariate models}
+\author{Aaditya Chaturvedi \and Philip Gentner \and Abdelhadi Hadj Sahraoui \and Syed Natiq Hussain Shah \and Mohamad Taleb}
+\institute{Supervisor: Jung Min Choi\\Student Research Project 2026 \textbullet{} Information Systems and Machine Learning Lab (ISMLL), University of Hildesheim}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+% =====================================================================================
+\begin{frame}{Where we started}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{October:} we proposed \textbf{CycleNet-Pro}
+\begin{itemize}
+  \item Learned periodic state (CycleNet) with automatic FFT + ACF period discovery
+  \item Modular residual backbones: linear, MLP, CNN, spectral patch mixer (SOR)
+  \item Spectral diagnostics, Fourier decoupling of foundation models, spectral distillation
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\textbf{Then:} a metric audit
+\begin{itemize}
+  \item Several diagnostics were wrong or self-referential
+  \item Numbers came from different protocols
+  \item[$\Rightarrow$] We re-ran \emph{everything} in one controlled harness
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\takeaway{Under one protocol, CycleNet-Pro did not win. So we took the ingredients apart.}
+\end{frame}
+
+\begin{frame}{Research question}
+\begin{center}
+\begin{tcolorbox}[enhanced, colback=mTeal, colframe=mTeal, arc=0pt, boxrule=0pt, width=0.85\textwidth,
+  left=4mm, right=4mm, top=3mm, bottom=3mm]
+\centering\color{white}\Large\bfseries When does frequency-domain modelling actually help vs.\ fail in lightweight multivariate forecasting?
+\end{tcolorbox}
+\end{center}
+\vspace{2mm}
+We test the ingredients one by one, under one protocol:
+\begin{itemize}
+  \item fixed spectral transforms \quad\textbullet\quad explicit periodic states \quad\textbullet\quad nonlinear residual backbones
+  \item channel mixing \quad\textbullet\quad zero-shot foundation models (with Fourier decoupling) \quad\textbullet\quad spectral distillation
+\end{itemize}
+\vspace{2mm}
+\src{Contributions: findings, a corrected diagnostic, and a list of withdrawn claims. Not a new model.}
+\end{frame}
+
+% =====================================================================================
+\section{How we tested}
+
+\begin{frame}{One protocol for every model}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[pstep] (a) {8 datasets\\4 horizons};
+  \node[pstep, right=of a] (b) {\nTrained{} trained\\+ 4 zero-shot};
+  \node[pstep, right=of b] (c) {3 seeds\\\nRuns{} runs};
+  \node[pstep, right=of c] (d) {per-window\\errors};
+  \node[pstep, right=of d, fill=mTeal, text=white] (e) {DM tests\\band split};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+  \item ETTh1/2, ETTm1/2, Electricity, Solar, Traffic, Weather
+  \item Lookback $L{=}336$, $H\in\{96,192,336,720\}$
+  \item Learning rate tuned per dataset, horizon and model
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{itemize}
+  \item Train-only scaling, RevIN, early stopping
+  \item Reproduced on a second machine: \xmAgree{} cells agree
+  \item Foundation models: TimesFM-2.5, Chronos-Bolt, Chronos-T5, TTM
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Two measurement tools}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Exact band split of the error} (Parseval)
+\[
+\text{MSE}=\textcolor{good}{\text{level}}+\textcolor[HTML]{EB6834}{\text{slow}}+\textcolor[HTML]{1BAF7A}{\text{daily}}+\textcolor[HTML]{C98500}{\text{fast}}
+\]
+\begin{itemize}
+  \item level: error in the window mean
+  \item slow: periods $>$36\,h \quad daily: 8--36\,h \quad fast: $<$8\,h
+  \item Bands defined in \emph{hours}, so they mean the same at every sampling rate
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\textbf{Diebold--Mariano tests per cell}
+\begin{itemize}
+  \item On the stored per-window errors
+  \item Corrected for overlapping windows, Holm across comparisons
+  \item \nDMTests{} tests in total
+\end{itemize}
+\vspace{2mm}
+\textbf{Dropped diagnostics}
+\begin{itemize}
+  \item LSD, rolling failure rate, single-segment coherence: they can reward worse forecasts
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Eight experiments}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Question & Main lesson \\
+\midrule
+E1 & Is there a best lightweight model? & No: most cells are statistical ties \\
+E2 & Does a frequency basis help by itself? & No: transform + linear head is still linear \\
+E3 & Does a periodic state help? & Yes, if the period is real and chosen well \\
+E4 & Where does the error lie? & Level and slow bands on drifting data \\
+E5 & Does extra capacity pay off? & Mostly by predicting the level \\
+E6 & Should channels be mixed? & Channel independence is the safer default \\
+E7 & Do foundation models make it moot? & No: a trained linear map is hard to beat \\
+E8 & Can a large model teach spectra? & Gains vanish against matched controls \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% =====================================================================================
+\section{What we learned}
+
+\begin{frame}{E1 \;Is there a best lightweight model?}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}
+\includegraphics[width=\linewidth]{fig_ties_slide.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{itemize}
+  \item Best vs.\ runner-up significantly different in only \textbf{\dmWinnerSig{} of \nCells{}} cells
+  \item Median \dmTieMed{} of \nTrained{} models tied with the best
+  \item Median gap best vs.\ 2nd: \medGapSecond\%
+  \item \nDistinctWinners{} different models win a cell; PatchTST best average rank (\rankPatchTST)
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Real effects are 1--5\%. Without seeds and significance tests, rankings are noise.}
+\end{frame}
+
+\begin{frame}{E2 \;Does a frequency basis help by itself?}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Design:} rFFT, DCT, Haar, db4, STFT $\rightarrow$ same linear head, vs.\ plain Linear
+\vspace{2mm}
+
+\begin{tabular}{@{}lcc@{}}
+\toprule
+vs.\ Linear & median $\Delta$ & DM better/worse \\
+\midrule
+rFFT-Lin & $\cmprFFTLinvsLinear\%$ & \cmprFFTLinvsLineardmA/\cmprFFTLinvsLineardmB \\
+DCT-Lin & $\cmpDCTLinvsLinear\%$ & \cmpDCTLinvsLineardmA/\cmpDCTLinvsLineardmB \\
+Haar-Lin & $\cmpHaarLinvsLinear\%$ & \cmpHaarLinvsLineardmA/\cmpHaarLinvsLineardmB \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Why so small?}
+\begin{itemize}
+  \item Orthonormal transform + linear head = a \emph{reparameterized linear map}
+  \item Only optimisation effects remain
+  \item STFT and db4 had implementation errors (unseen last steps, truncation): no conclusions drawn
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{A change of basis alone is not an inductive bias. Spectral models need truncation, nonlinearity or reshaping.}
+\end{frame}
+
+\begin{frame}{E3 \;Does an explicit periodic state help?}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\linewidth]{fig_cycle_slide.pdf}
+\src{Cyc-Lin-CI vs.\ Linear, mean over horizons; bars: range.}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{itemize}
+  \item Significantly better in \cmpCycLinCIvsLineardmA{} cells; worse on ETTh2 ($H{=}336, 720$)
+  \item Electricity: the weekly period beats the auto-found daily one in \dmElecFixedBetter/\dmElecCells{} horizons
+  \item Cycle table is per channel: also a \emph{hybrid vs.\ global} comparison
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{A cycle helps when the period is real. Choose it on held-out error.}
+\end{frame}
+
+\begin{frame}{E4 \;Where does the error lie?}
+\centering
+\includegraphics[width=0.8\textwidth]{fig_bands_slide.pdf}\par
+\raggedright
+\src{CycleNet-Pro linear, mean over horizons. Slow-band FVU $\approx 1$ for every model.}
+\takeaway{ETTh2, ETTm2, Weather: level + slow = \levslowShareEhTwo\%, \levslowShareEmTwo\%, \levslowShareWeather\% of the error, beyond any periodic prior.}
+\end{frame}
+
+\begin{frame}{E5 \;Does extra capacity pay off?}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+  \item MLP residual vs.\ linear: median $\cmpCycMLPCIvsCycLinCI\%$, better in \cmpCycMLPCIvsCycLinCIwins{} cells
+  \item Gains on Solar and Weather come from the \textbf{level band}: MLP $\mlpLevelGainSolar$ / $\mlpLevelGainWeather$ points, PatchTST $\patchLevelGainSolar$ / $\patchLevelGainWeather$
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{itemize}
+  \item 1D-CNN: fewer parameters (\cnnParamsETT{} vs.\ \linParamsETT), but worse in all but \cmpCycCNNCIvsCycLinCIwins{} cells (median $\cmpCycCNNCIvsCycLinCI\%$)
+  \item SOR patch mixer: no better than linear (median $\cmpCycSORCIvsCycLinCI\%$)
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Capacity helps by predicting the window mean (day/night, regimes), not the periodic shape. Calendar features may be the cheaper fix.}
+\end{frame}
+
+\begin{frame}{E6 \;Should channels be mixed?}
+\begin{itemize}
+  \item Our automatic rule turned on channel mixing for 7 of 8 datasets
+  \item Forcing channel independence helps the MLP in \cmpCycMLPCIvsCycMLPwins{} cells (median $\cmpCycMLPCIvsCycMLP\%$)
+  \item DM tests: independence significantly better in \cmpCycMLPCIvsCycMLPdmA{} cells (MLP) and \cmpCycSORCIvsCycSORdmA{} (SOR), worse in none
+  \item Largest penalty for mixing: Electricity and Traffic, the datasets with the most channels
+\end{itemize}
+\vspace{2mm}
+\takeaway{Correlated channels do not mean mixing helps. Consistent with Moretti et al.\ (removing spatial attention did not hurt).}
+\end{frame}
+
+\begin{frame}{E7 \;Do foundation models make the question moot?}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\linewidth]{fig_foundation_slide.pdf}
+\end{column}
+\begin{column}{0.37\textwidth}
+\begin{itemize}
+  \item TimesFM-2.5 beats seasonal naive in \fmTimesFMTwoFiveVsSnWins{} cells, a trained Linear in \fmTimesFMTwoFiveVsLinWins
+  \item Exception: Traffic
+  \item Fourier decoupling helps TimesFM in \fdecTimesFMTwoFiveImproved, Chronos-T5 in \fdecChronosTFiveImproved{} cells
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Compare zero-shot models with a trained linear map, not just seasonal naive.}
+\end{frame}
+
+\begin{frame}{E8 \;Can a large model teach spectral structure?}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Design:} CycleNet-Pro student + loss towards TimesFM's band spectrum, four gating rules, \emph{each run paired with a matched control}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{itemize}
+  \item SOR student beats its control in \dsofSORhardWins{} cells (median $\dsofSORhardMed\%$)
+  \item \dots\ but the control itself degrades with extra epochs ($\sorControlVsWarmMed\%$)
+  \item Distilled SOR is still worse than a plain linear student ($\sorHardVsLinCtrlMed\%$)
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\takeaway{Without the control we measured extra epochs, not distillation. Matched controls were our most useful habit.}
+\end{frame}
+
+\begin{frame}{Claims we withdrew}
+\small
+\begin{itemize}
+  \item ``CycleNet-Pro removes DLinear's breakdown on ETTh2 $H{=}720$'' \;$\rightarrow$\; DLinear \dlinearEtthTwoSevenTwenty{} vs.\ Cyc-Lin \cycLinEtthTwoSevenTwenty{} under one protocol
+  \item ``Mid-band FVU measures harmonic error'' \;$\rightarrow$\; normalized bands put all daily/weekly cycles in the \emph{low} band
+  \item ``FVU$_\text{high}\ge 1$ = noise hallucination'' \;$\rightarrow$\; expected for an MSE-optimal forecast
+  \item ``Best spectral fidelity (lowest LSD)'' \;$\rightarrow$\; LSD can reward worse forecasts
+  \item ``Nonlinear capacity is vital''; ``CNN: 97.7\% fewer parameters at minimal loss'' \;$\rightarrow$\; see E5
+  \item Comparisons with published numbers at other lookbacks \;$\rightarrow$\; all now in one harness
+\end{itemize}
+\end{frame}
+
+% =====================================================================================
+\section{What we would do differently}
+
+\begin{frame}{Lessons about method}
+\begin{enumerate}
+  \item \textbf{Ablate one design choice at a time, across several architectures}
+  \item \textbf{Know which design dimension a comparison changes} \;(cycle table = per-channel parameters)
+  \item \textbf{Test an ingredient in the framework it was built for} \;(transforms, Fourier decoupling)
+  \item \textbf{Include classical baselines and calendar inputs}
+  \item \textbf{Measure where the error lies before adding a component}
+\end{enumerate}
+\vspace{3mm}
+\takeaway{The experiments ran correctly; some answered narrower questions than we intended.}
+\end{frame}
+
+\begin{frame}{Relation to two recent position papers}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Saqur et al.\ (2026), \emph{Seeking SOTA}}
+\begin{itemize}
+  \item Benchmark gains are often illusory; simple baselines match deep models
+  \item Ours: DM ties in most cells (E1)
+  \item Ours adds a mechanism: outside the daily band little is predictable (E4)
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Moretti et al.\ (ICML 2026)}
+\begin{itemize}
+  \item Design dimensions (local/global, covariates, temporal, spatial) matter more than architectures
+  \item Ours: hybrid vs.\ global confound (E3), channel mixing (E6), level band $\rightarrow$ calendar features (E5)
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Further team models}
+\begin{center}
+\begin{tcolorbox}[enhanced, colback=mLight, frame hidden, borderline={0.4mm}{0pt}{mOrange, dashed},
+  width=0.85\textwidth, height=45mm, arc=0pt]
+\centering\vfill
+{\color{inkTwo}Team members are evaluating further models in the same harness.\\Results will be added here.}
+\vfill
+\end{tcolorbox}
+\end{center}
+\end{frame}
+
+\begin{frame}{Conclusion}
+Frequency-domain modelling helps lightweight forecasters when
+\begin{itemize}
+  \item the series has a \textbf{stable, correctly identified cycle} that carries a large share of the error\\
+        (Solar, Traffic, ETTm1, Electricity with the weekly period)
+\end{itemize}
+It does not help
+\begin{itemize}
+  \item as a change of basis alone (E2)
+  \item where the error lies in the level and slow bands (E4)
+  \item through Fourier decoupling or spectral distillation (E7, E8)
+\end{itemize}
+\vspace{2mm}
+\takeaway{Frequency-domain modelling helps only when a stable cycle carries the error.}
+\end{frame}
+
+\begin{frame}[standout]
+Thank you!\\[3mm]
+{\normalsize Questions?}
+\end{frame}
+
+% =====================================================================================
+\appendix
+\begin{frame}{Backup: dataset-averaged MSE}
+\centering
+\resizebox{\textwidth}{!}{\input{../v3_learnings/tables/tab_dataset_avg.tex}}
+\vspace{2mm}
+
+\src{Seed-mean test MSE in scaled space, averaged over horizons. Bold: best trained model per dataset.}
+\end{frame}
+
+\begin{frame}{Backup: paired comparisons with DM tests}
+\centering
+\resizebox{\textwidth}{!}{\input{../v3_learnings/tables/tab_paired.tex}}
+\end{frame}
+
+\begin{frame}{Backup: share of error per band}
+\centering
+\resizebox{0.9\textwidth}{!}{\input{../v3_learnings/tables/tab_bands.tex}}
+\end{frame}
+\end{document}
