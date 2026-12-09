@@ -31,5 +31,6 @@ Updated 2026-12-09. One home for status: update this file when a task finishes. 
 - [ ] Merge this branch (`claude/presentation-paper-7596bd`) into `Aaditya` so the main checkout gets the ICM layout.
 - [ ] Fix the 3 `tests/test_bench_finetune.py` failures (a `packaging` version error in the venv).
 - [ ] Update the README cluster section (it still describes `bigmama_deployment`, not `bigmama/v2_cluster.py`).
-- [ ] Decide on `.acl-recovery/`; restore the icm-architect skill files in `.claude/skills/` (lost to Drive sync).
+- [x] `.acl-recovery/`: log deleted and folder git-ignored (commit 96538cf, merged 2026-12-09).
+- [ ] Restore the icm-architect skill files in `.claude/skills/` (lost to Drive sync).
 - [ ] Clean `desktop.ini` files out of `.git/refs`.
