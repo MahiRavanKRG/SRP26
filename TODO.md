@@ -11,8 +11,8 @@ Updated 2026-12-09. One home for status: update this file when a task finishes. 
 ## Open, in order
 1. [ ] **Researcher:** read the supervisor drafts and send them (step 06). An agent does not send them.
 2. [ ] **Researcher:** review the stage-3 paper changes (E7-E9, protocol, threats).
-3. [ ] **Check citations** in the paper against the PDFs in `papers/` or the publisher page. The literature report tags many claims [A]/[S]/[P], meaning not verified. This includes the 2026 arXiv references (WaveMoE, FreqCycle, FreqLens).
-4. [ ] **Independent number check:** recompute a sample of paper numbers from the raw JSONs with a fresh script, not with `make_tables.py`.
+3. [x] **Citations checked** (2026-12-09). `paper/v3_learnings/check_citations.py` -> `check_citations.md`: all 28 bib entries found on OpenReview/DBLP, arXiv or Crossref (Holm 1979 by hand). Fixed in `references.bib`: DLinear title, RevIN author (Park, not Lim), HDMixer authors 4-7, FreTS author order, CycleNet now NeurIPS 2024. Claims checked against abstracts or full text: Saqur and Moretti claims hold; two related-work wordings corrected (FreqCycle/FreqLens are not losses; WaveMoE routing). The older literature report tags in `papers/` were not re-checked one by one.
+4. [x] **Independent number check** (2026-12-09). `paper/v3_learnings/check_numbers.py` -> `check.md`: 115 trained-grid macros recomputed from the 1,696 raw JSONs and loss files with its own DM test; all match. Not covered: foundation, fine-tuning, stride-1, DSOF, decomposition and band-share macros.
 5. [ ] **Human code review** of `srp26/bench/dm.py` and `stage3()` in `paper/v3_learnings/make_tables.py`.
 
 ## Waiting on the supervisor's answers (status report §8)
@@ -27,10 +27,8 @@ Updated 2026-12-09. One home for status: update this file when a task finishes. 
 - [ ] Confirm the `*_ci` == non-CI and `cyclenet_fixed` == `cyclenet_pro_linear_ci` identities are by design.
 - [ ] PatchTST training-budget confound; unstable Traffic H720 `cyclenet_pro_linear` seed.
 
-## Housekeeping
-- [ ] Merge this branch (`claude/presentation-paper-7596bd`) into `Aaditya` so the main checkout gets the ICM layout.
-- [ ] Fix the 3 `tests/test_bench_finetune.py` failures (a `packaging` version error in the venv).
-- [ ] Update the README cluster section (it still describes `bigmama_deployment`, not `bigmama/v2_cluster.py`).
-- [x] `.acl-recovery/`: log deleted and folder git-ignored (commit 96538cf, merged 2026-12-09).
-- [ ] Restore the icm-architect skill files in `.claude/skills/` (lost to Drive sync).
-- [ ] Clean `desktop.ini` files out of `.git/refs`.
+## Known gaps (noted, not fixing)
+- `tests/test_bench_finetune.py`: 3 tests fail (a `packaging` version error in the venv). Dropped.
+- The README cluster section still describes `bigmama_deployment`, not `bigmama/v2_cluster.py`.
+- The icm-architect skill files in `.claude/skills/` were lost to Drive sync.
+- Drive sync puts `desktop.ini` files in `.git/refs`; `git fetch` fails, use `git ls-remote`.
